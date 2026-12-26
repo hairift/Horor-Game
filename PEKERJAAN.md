@@ -12,7 +12,7 @@
 - [x] Ganti patung dengan makhluk beranimasi. Bedakan patroli, pengejaran dan pencarian sumber suara.
 - [x] Tambahkan lemari persembunyian, pengalih perhatian dan catatan Arif.
 - [x] Uji dua akhir, tangkapan, ulang permainan dan keterhubungan ruangan.
-- [ ] Periksa gambar Windows, isi arsip, dokumentasi dan unggahan GitHub.
+- [x] Periksa gambar Windows, isi arsip, dokumentasi dan unggahan proyek di GitHub.
 
 ## Belum aman untuk diklaim selesai
 - [ ] Uji pemain baru tanpa petunjuk pengembang. Catat waktu menemukan gudang, berapa kali tersesat dan titik yang terlalu mudah.
