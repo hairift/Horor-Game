@@ -4,7 +4,9 @@ using static Denah;
 
 public partial class Permainan : MonoBehaviour
 {
-    enum Tahap { Menu, Main, Jeda, Kalah, Sandi, Catatan, Serang, Tamat, Atur, Kredit }
+    enum Tahap { Menu, Main, Jeda, Kalah, Sandi, Catatan, Arsip, Radio, Serang, Tamat, Atur, Kredit }
+    bool tertipu;
+    int halaman;
     Tahap tahap, kembali;
     Rumah rumah;
     CharacterController tubuh;
@@ -94,12 +96,15 @@ public partial class Permainan : MonoBehaviour
     void Ubah(Tahap nilai)
     {
         tahap=nilai;
+        if(senjata) senjata.gameObject.SetActive(pistol && !sembunyi && nilai==Tahap.Main);
         Cursor.lockState=nilai==Tahap.Main && !uji?CursorLockMode.Locked:CursorLockMode.None;
         Cursor.visible=nilai!=Tahap.Main && !uji;
     }
 
     void Menu()
     {
+        Bersihkan();
+        mata.fieldOfView=68;
         tubuh.enabled=false;
         rumah?.Hapus();
         rumah=new Rumah();
@@ -116,10 +121,15 @@ public partial class Permainan : MonoBehaviour
 
     void Mulai()
     {
+        Bersihkan();
+        mata.fieldOfView=68;
         StopCoroutine(nameof(Ketukan));
         tubuh.enabled=false;
         rumah.Hapus();
         rumah=new Rumah();
+        SiapkanPerlawanan();
+        tertipu=false;
+        halaman=0;
         tubuh.transform.position=Pusat(rumah.denah.Pintu);
         tubuh.enabled=true;
         Physics.SyncTransforms();
@@ -156,7 +166,8 @@ public partial class Permainan : MonoBehaviour
         }
         if(!uji && (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.Tab) && tahap==Tahap.Catatan))
         {
-            if(tahap==Tahap.Sandi || tahap==Tahap.Catatan) Ubah(Tahap.Main);
+            if(tahap==Tahap.Arsip) Ubah(Tahap.Catatan);
+            else if(tahap==Tahap.Sandi || tahap==Tahap.Catatan || tahap==Tahap.Radio) Ubah(Tahap.Main);
             else if(tahap==Tahap.Main) Ubah(Tahap.Jeda);
             else if(tahap==Tahap.Jeda) Ubah(Tahap.Main);
             else if(tahap==Tahap.Atur || tahap==Tahap.Kredit) Ubah(kembali);
@@ -176,6 +187,9 @@ public partial class Permainan : MonoBehaviour
         if(Input.GetKeyDown(KeyCode.F)) senter.enabled=!senter.enabled;
         var arahJalan=new Vector3(Input.GetAxisRaw("Horizontal"),0,Input.GetAxisRaw("Vertical"));
         Gerak(Quaternion.Euler(0,arah,0)*arahJalan.normalized,Input.GetKey(KeyCode.LeftShift),Time.deltaTime);
+        bidik=Input.GetMouseButton(1);
+        if(Input.GetKeyDown(KeyCode.R)) IsiUlang();
+        if(Input.GetMouseButtonDown(0)) Tembak();
         Perbarui(Time.deltaTime,Input.GetKeyDown(KeyCode.E));
     }
 
@@ -190,6 +204,7 @@ public partial class Permainan : MonoBehaviour
         {
             jarakLangkah-=.8f;
             if(lari && Jarak(transform.position,rumah.penunggu.position)<12) Pancing(Sel(transform.position),3);
+            else if(lari && Jarak(transform.position,pendobrak.badan.position)<14) pendobrak.Dengar(Sel(transform.position),4);
             efek.PlayOneShot(langkah++%2==0?kiri:kanan,lari?.68f:.4f);
         }
         Pandang();
@@ -219,6 +234,9 @@ public partial class Permainan : MonoBehaviour
         if(!pintuGudang) return "Buka gudang di utara rumah.";
         if(!tang) return "Cari tang di sisi barat gudang.";
         if(!kuningan) return "Buka peti di sisi timur gudang.";
+        if(rekaman && !siaran && !putus)
+            return !sekring?"Cari sekring di kotak alat barat laut, atau kembali ke pintu depan.":
+                !listrik?"Pasang sekring di ujung timur laut, atau langsung pulang.":"Kirim rekaman di radio sayap timur, atau langsung pulang.";
         return putus?"Buka pintu depan.":"Potong kawat di pintu depan. Kembali ke selatan.";
     }
 
@@ -238,6 +256,11 @@ public partial class Permainan : MonoBehaviour
         else
         {
             petunjuk=isi switch {
+                'L' when !pistol=>"Ambil pistol dari lemari Ayah",
+                'M' when !sekring=>"Periksa kotak alat",
+                'D' when !listrik=>"Periksa panel listrik",
+                'V' when !siaran=>"Gunakan radio darurat",
+                'A' when !kotak=>"Ambil empat peluru",
                 'P'=>putus?"Gunakan kunci pintu depan":"Periksa kawat pintu",
                 'F'=>"Angkat telepon",'K' when !kunci=>"Ambil kunci gudang",
                 'B'=>"Baca buku Ibu",'G' when !pintuGudang=>"Buka gudang",
@@ -252,7 +275,8 @@ public partial class Permainan : MonoBehaviour
                 petunjuk="";
             }
         }
-        if(aktif && tahap==Tahap.Main) Kejar(detik);
+        AturSenjata(detik);
+        if(aktif && tahap==Tahap.Main) Ancaman(detik);
         TempatkanCahaya();
     }
 
@@ -261,6 +285,37 @@ public partial class Permainan : MonoBehaviour
         efek.PlayOneShot(ambil,.65f);
         switch(isi)
         {
+            case 'L':
+                AmbilPistol();
+                break;
+            case 'M':
+                sekring=true;
+                Pesan("Sekring dan catatan Ayah. “Panel di ujung timur laut menghidupkan radio pos jaga.”");
+                break;
+            case 'A':
+                kotak=true;
+                cadangan+=4;
+                rumah.sasaran[sel].gameObject.SetActive(false);
+                Pesan("Empat peluru cadangan. Kotak ini berstempel pos jaga Ayah.");
+                break;
+            case 'D':
+                if(!sekring) Pesan("Sekringnya hilang. Dulu Ayah menyimpan yang cadangan di kotak alat barat laut.");
+                else
+                {
+                    listrik=true;
+                    Pancing(sel,5);
+                    Pesan("Lampu radio di selatan menyala. Terdengar panggilan dari pos jaga.");
+                }
+                break;
+            case 'V':
+                if(!listrik) Pesan("Tak ada arus. Periksa panel di utara ruangan ini.");
+                else if(!rekaman) Pesan("Petugas   “Ini pos tujuh belas. Kirim suara peneleponnya supaya bisa kami lacak.”");
+                else
+                {
+                    Ubah(Tahap.Radio);
+                    efek.PlayOneShot(besi);
+                }
+                break;
             case 'P':
                 if(!putus && !tang) Pesan("Kawat melilit gagang pintu. Aku butuh tang dari gudang.");
                 else if(!putus)
@@ -276,7 +331,7 @@ public partial class Permainan : MonoBehaviour
                 break;
             case 'F':
                 telepon=aktif=true;
-                Pesan("Mira   “Mas, aku di gudang. Ambil kunci di kamar Ibu. Cepat.”");
+                Pesan("Mira   “Mas, ambil pistol di lemari barat. Kunci gudang ada di kamar Ibu.”");
                 break;
             case 'K':
                 kunci=aktif=true;
@@ -293,9 +348,10 @@ public partial class Permainan : MonoBehaviour
                 else
                 {
                     pintuGudang=true;
+                    gema.Muncul(new Vector2Int(9,1));
                     rumah.gerbang.gameObject.SetActive(false);
                     Pancing(sel,4);
-                    Pesan("Engselnya berderit. Ada lemari di balik pintu.");
+                    Pesan("Ada cahaya biru di sayap timur. Gema mengikuti senter. Matikan dengan F.");
                 }
                 break;
             case 'T':
@@ -306,7 +362,7 @@ public partial class Permainan : MonoBehaviour
             case 'R':
                 rekaman=true;
                 rumah.sasaran[sel].gameObject.SetActive(false);
-                Pesan("Mira   “Mas, waktu itu aku sudah di luar. Yang minta dibukakan pintu itu siapa?”");
+                Pesan("Mira   “Mas, aku sudah di luar waktu itu. Kirim kaset ini ke pos jaga.”");
                 break;
             case 'C':
                 kode="";
@@ -319,20 +375,31 @@ public partial class Permainan : MonoBehaviour
         }
     }
 
+    void JawabRadio(bool tiru)
+    {
+        siaran=true;
+        tertipu=tiru;
+        Pancing(Sel(transform.position),9);
+        Ubah(Tahap.Main);
+        Pesan(tiru?"Mira   “Aku dengar tiga. Kita bisa pulang sekarang, Mas.”":
+            "Petugas   “Arif, adikmu ada di sini. Jangan masuk mobil. Keluar lewat pintu depan!”");
+    }
+
     void CobaKode()
     {
         kuningan=kode=="317";
         Ubah(Tahap.Main);
+        if(kuningan) pendobrak.Muncul(new Vector2Int(0,5));
         Pancing(Sel(transform.position),7);
         efek.PlayOneShot(kuningan?ambil:pecah,.55f);
-        Pesan(kuningan?"Di dalam peti ada kunci kuningan bertuliskan PINTU DEPAN.":"Gembok berderak keras. Ia mendengarnya.");
+        Pesan(kuningan?"Kunci depan ada di tanganku. Pendobrak mendengar gembok. Hindari terjangannya.":"Gembok berderak keras. Ia mendengarnya.");
     }
 
     void TempatkanCahaya()
     {
         geram.transform.position=rumah.penunggu.position+Vector3.up;
         rumah.merah.transform.position=geram.transform.position+Vector3.up*.7f-rumah.penunggu.forward*.54f;
-        rumah.merah.intensity=1.62f+.42f*Mathf.Sin(waktu*5);
+        rumah.merah.intensity=lumpuh>0?.1f:1.62f+.42f*Mathf.Sin(waktu*5);
     }
 
     void Lempar()
@@ -352,6 +419,7 @@ public partial class Permainan : MonoBehaviour
     void Pancing(Vector2Int sel,float lama)
     {
         if(!aktif) return;
+        pendobrak.Dengar(sel,lama);
         tujuan=sel;
         ingatan=lama;
         tunggu=0;
@@ -368,6 +436,7 @@ public partial class Permainan : MonoBehaviour
         bahaya=sembunyi?0:Mathf.Clamp01(1-jarak/8);
         if(terlihat && jarak<1.12f)
         {
+            penyebab="Penyahut";
             efek.PlayOneShot(pecah,.63f);
             rumah.Animasi("ChargeAttack");
             transform.LookAt(hantu.position+Vector3.up*1.66f);

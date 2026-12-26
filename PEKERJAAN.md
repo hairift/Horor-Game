@@ -5,6 +5,15 @@
 - [x] Naskah Arif dan Mira, urutan peristiwa, dua akhir serta aturan ketukan.
 - [x] Sumber monster animasi dengan izin membagikan berkas sumber.
 
+## Versi 0.3.0
+
+- [x] Tambahkan pistol di lemari barat, empat peluru dalam pistol, empat cadangan dan satu kotak tambahan.
+- [x] Periksa tembakan terhalang dinding, peluru habis, isi ulang dan pingsan sementara.
+- [x] Buat Gema mengikuti cahaya dan Pendobrak berhenti sesaat sebelum menerjang.
+- [x] Tambahkan kotak alat, sekring, panel listrik, pemancar dan lorong timur yang kembali ke serambi.
+- [x] Perluas cerita melalui dua halaman buku jaga, pilihan jawaban di radio dan empat akhir.
+- [x] Uji alur tanpa pistol serta interaksi akhir yang melibatkan radio.
+
 ## Versi 0.2.0
 - [x] Hilangkan tampilan bab, garis jingga dan penghitung lama.
 - [x] Hubungkan serambi, kamar Ibu, ruang baca dan gudang dalam satu rumah.
@@ -42,4 +51,4 @@
 - [ ] Tulis adegan pilihan antara menjawab panggilan terakhir atau memutus saluran. Uji agar pemain memahami biaya pilihannya tanpa teks yang membocorkan akhir.
 - [ ] Rekam suara Arif dan Mira dengan persetujuan pengisi suara. Sediakan pengaturan volume dialog dan pertahankan teks percakapan.
 
-Daftar ini berisi usulan sesudah 0.2.0. Fitur dengan kotak kosong belum termasuk dalam unduhan.
+Kotak kosong menandai usulan atau pekerjaan yang masih perlu diuji setelah versi 0.3.0.

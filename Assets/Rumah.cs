@@ -59,7 +59,7 @@ public sealed class Rumah
             if(klip.name.StartsWith("__")) continue;
             var nama=klip.name.Split('_')[^1];
             gerakan.AddClip(klip,nama);
-            gerakan[nama].wrapMode=nama=="ChargeAttack"?WrapMode.Once:WrapMode.Loop;
+            gerakan[nama].wrapMode=nama=="Hit"?WrapMode.ClampForever:nama=="ChargeAttack"?WrapMode.Once:WrapMode.Loop;
             Debug.Log("Gerak "+nama+" "+klip.length);
         }
         Animasi("Idle");
@@ -74,6 +74,32 @@ public sealed class Rumah
         gerakan.CrossFade(nama,.12f);
     }
 
+    public Transform BuatPistol()
+    {
+        var induk=new GameObject("Pistol Ayah").transform;
+        var model=Object.Instantiate(Resources.Load<GameObject>("service_pistol"),induk);
+        // Aset berisi dua varian beserta komponen cadangan. Tampilkan hanya varian pertama.
+        Renderer laras=null,pelatuk=null,palu=null;
+        foreach(var bagian in model.GetComponentsInChildren<Renderer>())
+        {
+            string nama=bagian.name.ToLowerInvariant();
+            bagian.enabled=nama.EndsWith("_a");
+            if(!bagian.enabled) continue;
+            bagian.sharedMaterial=Bahan("service_pistol");
+            bagian.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+            if(nama.Contains("slide")) laras=bagian;
+            if(nama.Contains("trigger")) pelatuk=bagian;
+            if(nama.Contains("hammer")) palu=bagian;
+        }
+        var depan=Vector3.ProjectOnPlane(pelatuk.bounds.center-palu.bounds.center,Vector3.up);
+        model.transform.position-=laras.bounds.center;
+        induk.rotation=Quaternion.Inverse(Quaternion.LookRotation(depan));
+        induk.localScale=Vector3.one*(.15f/laras.bounds.size.z);
+        var poros=new GameObject("Pegangan").transform;
+        induk.SetParent(poros,true);
+        return poros;
+    }
+
     Material Bahan(string nama)
     {
         if(bahan.TryGetValue(nama,out var hasil)) return hasil;
@@ -83,6 +109,7 @@ public sealed class Rumah
         if(relief) hasil.SetTexture("_Benturan",relief);
         if(nama==Kayu) hasil.color=new Color(.39f,.28f,.21f);
         if(nama=="Kulit") hasil.color=new Color(.54f,.47f,.42f);
+        if(nama=="service_pistol") hasil.color=new Color(.43f,.45f,.46f);
         bahan.Add(nama,hasil);
         return hasil;
     }
@@ -186,14 +213,14 @@ public sealed class Rumah
             for(int k=-2;k<=2;k++) Balok(tepi+Vector3.up*.54f+sisi*(k*.73f),new(.042f,.92f,.209f),sudut,Kayu);
             if(isi=='P' && i==2) continue;
             var letak=tepi-depan*.61f;
-            if(!terisi && "KBTCRF".IndexOf(isi)<0)
+            if(!terisi && "KBTCRFAMVD".IndexOf(isi)<0)
             {
                 string nama=isi switch {
                     'a'=>"ArmChair_01",'b'=>"GothicBed_01",'s'=>"wooden_bookshelf_worn",
-                    'r'=>"Rockingchair_01",'t'=>"wheelchair_01",'k'=>"GothicCabinet_01",
+                    'r'=>"Rockingchair_01",'t'=>"wheelchair_01",'k' or 'L'=>"GothicCabinet_01",
                     'P'=>"vintage_grandfather_clock_01",_=>sel.y>=6?"wooden_crate_01":"GothicCommode_01"};
                 var perabot=Model(nama,letak,sudut+180,2.65f,2.53f,1.06f);
-                if(isi=='k') sasaran.Add(sel,perabot);
+                if(isi=='k' || isi=='L') sasaran.Add(sel,perabot);
                 if(nama=="GothicCommode_01")
                 {
                     float atas=perabot.GetComponent<BoxCollider>().bounds.max.y;
@@ -205,14 +232,15 @@ public sealed class Rumah
             else if(sel.y<6 && (sel.x+i+sel.y)%3==0)
                 Model("antique_ceramic_vase_01",letak+sisi*.87f,sudut,.92f,.55f,.55f);
         }
-        if("KBTCRF".IndexOf(isi)>=0)
+        if("KBTCRFAMVD".IndexOf(isi)>=0)
         {
-            var arahMeja=isi switch {'F'=>Vector3.forward,'K' or 'T'=>Vector3.left,'R'=>Vector3.forward,_=>Vector3.right};
+            var arahMeja=isi switch {'F' or 'R' or 'D'=>Vector3.forward,'K' or 'T' or 'M'=>Vector3.left,'A'=>Vector3.back,_=>Vector3.right};
             var letak=pusat+arahMeja*1.15f;
-            int sudut=arahMeja.x<0?90:arahMeja.x>0?270:180;
+            int sudut=arahMeja.x<0?90:arahMeja.x>0?270:arahMeja.z<0?0:180;
             var meja=Model(sel.y>=6?"wooden_crate_01":"round_wooden_table_01",letak,0,.95f,1.29f,1.29f);
             letak.y=meja.GetComponent<BoxCollider>().bounds.max.y+.016f;
             string barang=isi switch {'B'=>"binder_notebook",'T'=>"pliers",'R'=>"portable_cassette_player",
+                'A'=>"ammo_box",'M'=>"metal_toolbox",'V'=>"vintage_radio_transceiver",'D'=>"power_box_01",
                 'C'=>"treasure_chest",'F'=>"vintage_telephone_wall_clock",_=>"Kunci"};
             var benda=isi=='K'?Kunci(letak):Model(barang,letak,sudut,.84f,.89f,.73f,false);
             if(isi=='T' || isi=='K')
@@ -245,7 +273,7 @@ public sealed class Rumah
         else if((sel.x+sel.y)%2==0 || isi=='P')
         {
             Model("Chandelier_01",pusat+Vector3.up*2.52f,0,.93f,1.35f,1.35f,false);
-            Lampu(pusat+Vector3.up*2.41f,isi=='P'||sel.x%2==0?hangat:dingin,5.3f,1.65f);
+            Lampu(pusat+Vector3.up*2.41f,sel.x>6?new Color(.32f,.64f,.56f):isi=='P'||sel.x%2==0?hangat:dingin,5.3f,1.65f);
         }
     }
 

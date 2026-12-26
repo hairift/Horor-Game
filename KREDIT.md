@@ -11,6 +11,8 @@ Proyek Hairift. Identitas visual, tata ruang, aturan permainan dan cerita disusu
 - Pecah adalah default_break_glass.1 oleh [cmusounddesign](https://freesound.org/people/cmusounddesign/sounds/71947/), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 - Besi adalah default_metal_footstep.1 oleh [mypantsfelldown](https://freesound.org/people/mypantsfelldown/sounds/398937/), CC0. Efek Penyahut diputar dengan nada lebih rendah.
 
+- Letusan.ogg dan Isi.wav berasal dari [koleksi efek suara Godot TPS](https://github.com/solodeveloping/godot4-third-person-shooter/blob/main/CREDITS.md). Suara tembakan oleh rubberduck, pengisian oleh MaximBomba. Keduanya berlisensi CC0.
+
 ## Tipografi
 
 [Cormorant Garamond](Judul.txt) dan [Karla](Teks.txt) dari Google Fonts. Keduanya memakai SIL Open Font License 1.1. Versi statis berbobot 500 dihasilkan dari font variabel.
@@ -18,6 +20,10 @@ Proyek Hairift. Identitas visual, tata ruang, aturan permainan dan cerita disusu
 ## Penyahut
 
 [Scissorman karya Goth Scarecrow](https://goth-scarecrow.itch.io/scissorman), CC0. Model FBX dan tekstur asli dimuat sebagai Pemburu dan Kulit. Permainan memilih animasi diam, berjalan, berlari dan menyerang. Ukuran, orientasi dan pencahayaan diatur di Unity. Kunci gudang, lilitan kawat dan struktur rumah dirakit di dalam proyek.
+
+## Gema dan Pendobrak
+
+[LOWHO Horror Character Pack oleh Standout 7](https://standout7.itch.io/horror-character-pack), paket gratis CC0. Ghost dan Zombie memakai tekstur bersama. Gerak tulang, terjangan dan pingsan dikendalikan lewat kode proyek.
 
 ## Model dan tekstur
 
@@ -51,3 +57,8 @@ Proyek Hairift. Identitas visual, tata ruang, aturan permainan dan cerita disusu
 - [wooden_bookshelf_worn](https://polyhaven.com/a/wooden_bookshelf_worn) oleh Ulan Cabanilla
 - [wooden_crate_01](https://polyhaven.com/a/wooden_crate_01) oleh James Ray Cock
 - [wooden_crate_02](https://polyhaven.com/a/wooden_crate_02) oleh James Ray Cock, Jurita Burger
+- [service_pistol](https://polyhaven.com/a/service_pistol) oleh Mateusz Sadek
+- [ammo_box](https://polyhaven.com/a/ammo_box) oleh DanKit
+- [power_box_01](https://polyhaven.com/a/power_box_01) oleh Rico Cilliers, Yann Kervran
+- [vintage_radio_transceiver](https://polyhaven.com/a/vintage_radio_transceiver) oleh Mateusz Sadek
+- [metal_toolbox](https://polyhaven.com/a/metal_toolbox) oleh Mateusz Sadek

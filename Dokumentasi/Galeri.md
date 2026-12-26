@@ -1,6 +1,6 @@
 # The Last Knock
 
-Tangkapan layar aplikasi Windows pada 1280 × 720. Dua gambar terakhir mengungkap akhir cerita.
+Tangkapan langsung versi 0.3.0 pada Windows, 1280 × 720. Empat gambar terakhir mengungkap akhir cerita.
 
 ## Menu
 
@@ -26,6 +26,14 @@ Tangkapan layar aplikasi Windows pada 1280 × 720. Dua gambar terakhir mengungka
 
 ![Telepon](Telepon.png)
 
+## Pistol
+
+![Pistol](Pistol.png)
+
+## Buku jaga Ayah
+
+![BukuJaga](BukuJaga.png)
+
 ## Kunci
 
 ![Kunci](Kunci.png)
@@ -41,6 +49,18 @@ Tangkapan layar aplikasi Windows pada 1280 × 720. Dua gambar terakhir mengungka
 ## Penyahut
 
 ![Penyahut](Penyahut.png)
+
+## Penyahut pingsan
+
+![Pingsan](Pingsan.png)
+
+## Gema
+
+![Gema](Gema.png)
+
+## Pendobrak
+
+![Pendobrak](Pendobrak.png)
 
 ## Kalah
 
@@ -58,14 +78,30 @@ Tangkapan layar aplikasi Windows pada 1280 × 720. Dua gambar terakhir mengungka
 
 ![Rekaman](Rekaman.png)
 
+## Radio
+
+![Radio](Radio.png)
+
+## Balasan radio
+
+![Jawaban](Jawaban.png)
+
 ## Kawat
 
 ![Kawat](Kawat.png)
 
-## Panggilan
+## Panggilan kedua
 
 ![Panggilan](Panggilan.png)
 
-## Ketukan
+## Satu ketukan
 
 ![Ketukan](Ketukan.png)
+
+## Suara pinjaman
+
+![Pinjaman](Pinjaman.png)
+
+## Pos tujuh belas
+
+![Pos](Pos.png)

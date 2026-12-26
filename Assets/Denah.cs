@@ -6,11 +6,11 @@ public sealed class Denah
     // Baris pertama berada di selatan. Huruf menandai isi ruangan.
     readonly string[] baris = {
         "###P###",
-        "a..F..a",
-        "b#k#k#s",
-        "K..t..B",
-        ".#.#.#.",
-        "s..G..r",
+        "L..F..a.A.",
+        "b#k#k#s##k",
+        "K..t..B##V",
+        ".#.#.#.##.",
+        "M..G..r..D",
         "###k###",
         "##T.C##",
         "##.R.##"
