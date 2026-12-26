@@ -3,7 +3,7 @@ using UnityEngine;
 public partial class Permainan
 {
     static readonly Color gading=new(.954f,.886f,.756f);
-    static readonly Color emas=new(.91f,.596f,.334f);
+    static readonly Color emas=new(.78f,.79f,.72f);
     static readonly Color redup=new(.73f,.74f,.7f);
     readonly GUIStyle gaya=new();
     float lebar;
@@ -28,8 +28,8 @@ public partial class Permainan
     {
         var bidang=new Rect(94,y,338,46);
         bool sentuh=bidang.Contains(Event.current.mousePosition);
-        if(sentuh) Garis(96,y+23,25,2,emas);
-        Tulis(sentuh?137:96,y+3,25,kata,sentuh?emas:gading);
+
+        Tulis(sentuh?110:96,y+3,25,kata,sentuh?Color.white:gading);
         return GUI.Button(bidang,GUIContent.none,GUIStyle.none);
     }
 
@@ -46,51 +46,78 @@ public partial class Permainan
         float skala=Mathf.Min(Screen.height/720f,Screen.width/1080f);
         lebar=Screen.width/skala;
         GUI.matrix=Matrix4x4.TRS(new Vector3(0,(Screen.height-720*skala)*.5f),Quaternion.identity,Vector3.one*skala);
+        if(tahap==Tahap.Serang) return;
         if(tahap==Tahap.Main)
         {
-            Garis(30,25,3,45,emas);
-            Tulis(46,20,17,"BAB 0"+(bab+1)+"     /     "+nama[bab].ToUpperInvariant(),emas);
-            Tulis(46,43,21,rumah.jam.Count==0?"Kembali ke pintu merah":"Temukan jam     "+(bab+1-rumah.jam.Count)+" / "+(bab+1),gading);
-            Garis(lebar/2-2,358,4,4,gading);
-            if(tenaga<.99f) Garis(38,632,tenaga*156,3,gading);
-            if(petunjuk!="")
+            if(sembunyi)
             {
-                Garis(lebar/2-174,458,348,48,new Color(0,0,0,.73f));
-                Tulis(0,466,21,petunjuk,gading,false,true);
+                Garis(0,0,lebar,720,new Color(0,0,0,.52f));
+                for(int i=0;i<720;i+=85) Garis(0,i,lebar,61,new Color(.035f,.028f,.023f,.98f));
             }
-            if(waktu<7 && !aktif) Tulis(0,558,31,cerita[bab],gading,true,true);
-            if(aktif && bahaya>.12f) Tulis(0,604,19,"Sorot Penunggu agar ia berhenti",emas,false,true);
-            if(waktu<13) Tulis(0,669,17,"WASD   Bergerak        Shift   Lari        F   Senter        E   Interaksi        Esc   Jeda",redup,false,true);
+            if(tenaga<.98f) Garis((lebar-112)/2,694,112*tenaga,2,redup);
+            if(petunjuk!="" && bahaya<.76f) Ucapan(478,"E    "+petunjuk,22);
+            if(sisaPesan>0) Ucapan(563,pesan,25);
+            if(waktu<14) Ucapan(641,"Tab   Catatan Arif       F   Senter       Shift   Lari       Q   Lempar botol       Esc   Jeda",17);
             return;
         }
         if(tahap==Tahap.Menu)
         {
-            Tulis(98,88,18,"S E B U A H   K I S A H   H O R O R",emas);
-            Tulis(88,108,102,"Pulang",gading,true);
-            Tulis(93,226,65,"Sebelum Fajar",gading,true);
-            Garis(98,350,59,2,emas);
-            if(Pilih(terbuka>0?388:435,terbuka>0?"Lanjutkan bab "+(terbuka+1):"Mulai permainan")) Mulai(terbuka);
-            if(terbuka>0 && Pilih(435,"Dari awal")) Mulai(0);
-            if(Pilih(482,"Pengaturan")) {kembali=tahap;Ubah(Tahap.Atur);}
-            if(Pilih(529,"Kredit")) {kembali=tahap;Ubah(Tahap.Kredit);}
-            if(Pilih(576,"Keluar")) Application.Quit();
-            Tulis(96,661,15,"HAIRIFT      /      0.1.0",redup);
+            Tulis(90,102,76,"The Last",gading,true);
+            Tulis(83,168,133,"Knock",gading,true);
+            if(Pilih(395,"Masuk rumah")) Mulai();
+            if(Pilih(445,"Pengaturan")) {kembali=tahap;Ubah(Tahap.Atur);}
+            if(Pilih(495,"Kredit")) {kembali=tahap;Ubah(Tahap.Kredit);}
+            if(Pilih(545,"Keluar")) Application.Quit();
             return;
         }
-        Garis(0,0,lebar,720,new Color(0,0,0,.45f));
-        Tulis(96,98,18,"P U L A N G    /    S E B E L U M   F A J A R",emas);
+        Garis(0,0,lebar,720,new Color(0,0,0,.72f));
         string kepala=tahap switch {
-            Tahap.Jeda=>"Jeda", Tahap.Kalah=>"Terlambat", Tahap.Atur=>"Pengaturan",
-            Tahap.Kredit=>"Kredit",Tahap.Tamat=>"Fajar",_=>"Bab "+(bab+2)+"    "+nama[Mathf.Min(2,bab+1)]};
-        Tulis(90,138,72,kepala,gading,true);
+            Tahap.Jeda=>"Jeda",Tahap.Sandi=>"Peti kuningan",Tahap.Catatan=>"Catatan Arif",
+            Tahap.Kalah=>"Ia menemukanmu",Tahap.Atur=>"Pengaturan",
+            Tahap.Kredit=>"Kredit",_=>rekaman?"Satu ketukan":"Panggilan kedua"};
+        Tulis(90,76,69,kepala,gading,true);
         switch(tahap)
         {
-            case Tahap.Jeda:
-                if(Pilih(300,"Lanjutkan")) Ubah(Tahap.Main);
-                if(Pilih(351,"Ulangi bab")) Mulai(bab);
-                if(Pilih(402,"Pengaturan")) { kembali=tahap; Ubah(Tahap.Atur); }
-                if(Pilih(453,"Menu utama")) Menu();
+            case Tahap.Catatan:
+                Tulis(96,196,26,Tugas(),Color.white);
+                Tulis(96,251,20,"Pintu depan di selatan. Kamar Ibu di barat. Ruang baca di timur. Gudang di utara.",redup);
+                int sisi=Mathf.RoundToInt(Mathf.Repeat(arah,360)/90)%4;
+                Tulis(96,587,19,"Menghadap "+(sisi switch {0=>"utara",1=>"timur",2=>"selatan",_=>"barat"}),redup);
+                Tulis(96,292,21,"Aku mengetuk tiga kali. Mira menjawab sekali. Sudah tujuh tahun dia hilang.",gading);
+                if(buku)
+                {
+                    Tulis(96,340,22,"Tulisan Ibu di buku tua",redup);
+                    Tulis(96,377,24,"“Sandi peti itu ketukanmu, balasan Mira, lalu lamanya kau menunggu.”",gading,true);
+                }
+                Tulis(96,441,20,"Bawaan     "+(kunci?"Kunci gudang    ":"")+(tang?"Tang    ":"")+(kuningan?"Kunci kuningan    ":"")+(rekaman?"Rekaman Mira    ":"")+"Botol kaca   "+lempar,gading);
+                Tulis(96,500,19,"Berlari menimbulkan suara. Padamkan senter agar sulit terlihat. Lempar botol ke lorong.",redup);
+                Tulis(96,539,19,"WASD   Bergerak      E   Gunakan      Shift   Lari      F   Senter      Q   Lempar      Tab   Catatan",redup);
+                if(Pilih(627,"Tutup catatan")) Ubah(Tahap.Main);
                 break;
+            case Tahap.Sandi:
+                Tulis(96,204,21,buku?"Ketukan Arif, balasan Mira, tahun yang berlalu.":"Di bawah peti terukir pesan. Periksa buku Ibu di ruang baca.",redup);
+                Tulis(96,252,56,kode.PadRight(3,'·'),gading,true);
+                for(int i=0;i<10;i++)
+                {
+                    int nilai=(i+1)%10;
+                    var bidang=new Rect(96+(i%5)*86,363+74*(i/5),76,63);
+                    bool sentuh=bidang.Contains(Event.current.mousePosition);
+                    Garis(bidang.x,bidang.y,76,63,new Color(1,1,1,sentuh?.24f:.09f));
+                    Tulis(bidang.x+28,bidang.y+8,29,nilai.ToString(),gading);
+                    if(GUI.Button(bidang,GUIContent.none,GUIStyle.none) && kode.Length<3) kode+=nilai;
+                }
+                if(Pilih(516,"Hapus angka")) kode="";
+                if(kode.Length==3 && Pilih(566,"Putar kunci")) CobaKode();
+                if(Pilih(616,"Tinggalkan peti")) Ubah(Tahap.Main);
+                break;
+            case Tahap.Jeda:
+                if(Pilih(263,"Lanjutkan")) Ubah(Tahap.Main);
+                if(Pilih(315,"Mulai ulang")) Mulai();
+                if(Pilih(368,"Pengaturan")) { kembali=tahap; Ubah(Tahap.Atur); }
+                if(Pilih(420,"Menu utama")) Menu();
+                break;
+
+
             case Tahap.Atur:
                 volume=Geser(268,"Volume",volume,0,1);
                 AudioListener.volume=volume;
@@ -112,15 +139,24 @@ public partial class Permainan
                 Tulis(96,365,23,"Musik     Ghost Story, Kevin MacLeod",gading);
                 Tulis(96,410,21,"Efek     Mito551, yadronoff, cmusounddesign, mypantsfelldown",gading);
                 Tulis(96,458,19,"Lihat KREDIT.md untuk sumber dan lisensi lengkap.",redup);
+                Tulis(96,500,19,"Makhluk     Goth Scarecrow",redup);
                 if(Pilih(555,"Kembali")) Ubah(kembali);
                 break;
             default:
-                string pesan=tahap==Tahap.Kalah?"Arahkan senter ke tubuh Penunggu. Mundurlah perlahan.":
-                    tahap==Tahap.Tamat?"Untuk pertama kalinya sejak Ibu pergi, jam di rumah berdetak lagi.":cerita[bab+1];
-                Tulis(96,293,28,pesan,gading,true);
-                if(tahap!=Tahap.Tamat && Pilih(427,tahap==Tahap.Kalah?"Coba lagi":"Masuk")) Mulai(tahap==Tahap.Kalah?bab:bab+1);
-                if(Pilih(487,"Menu utama")) Menu();
+                string baris=tahap==Tahap.Kalah?"Putuskan pandangannya. Sembunyi di lemari saat ia masih jauh.":
+                    rekaman?"Arif membiarkan telepon berdering. Ia mengetuk kaca mobil tiga kali.":"Di luar rumah, telepon Arif berdering lagi. Suara Mira berbisik.";
+                Tulis(96,266,27,baris,gading,true);
+                if(tahap==Tahap.Tamat)
+                    Tulis(96,330,27,rekaman?"Dari kursi belakang terdengar satu ketukan.":"“Mas, aku di gudang.” Tangan Arif kembali meraih gagang pintu.",gading,true);
+                if(Pilih(450,tahap==Tahap.Kalah?"Coba lagi":"Main lagi")) Mulai();
+                if(Pilih(505,"Menu utama")) Menu();
                 break;
         }
+    }
+
+    void Ucapan(float y,string isi,int ukuran)
+    {
+        Tulis(1,y+2,ukuran,isi,Color.black,ukuran>=25,true);
+        Tulis(0,y,ukuran,isi,gading,ukuran>=25,true);
     }
 }

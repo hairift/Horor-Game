@@ -4,20 +4,24 @@ using System.Collections.Generic;
 public sealed class Denah
 {
     // Baris pertama berada di selatan. Huruf menandai isi ruangan.
-    static readonly string[][] bentuk = {
-        new[]{"#P#", "s.a", "b#r", "tJk"},
-        new[]{"#P##", "k..J", "s#ar", "J.b#", "#t.k"},
-        new[]{"##P##", "J..rk", "b#.#J", "s#t#a", "k.J.b"}
+    readonly string[] baris = {
+        "###P###",
+        "a..F..a",
+        "b#k#k#s",
+        "K..t..B",
+        ".#.#.#.",
+        "s..G..r",
+        "###k###",
+        "##T.C##",
+        "##.R.##"
     };
     public const float Ukuran = 3.8f;
     public static readonly Vector2Int[] Arah = {Vector2Int.up,Vector2Int.right,Vector2Int.down,Vector2Int.left};
-    readonly string[] baris;
+
     public Vector2Int Pintu {get; private set;}
     public List<Vector2Int> Ruang {get;} = new();
-    public List<Vector2Int> Jam {get;} = new();
-    public Denah(int bab)
+    public Denah()
     {
-        baris = bentuk[bab];
         for(int z=0;z<baris.Length;z++)
         for(int x=0;x<baris[z].Length;x++)
         {
@@ -25,7 +29,6 @@ public sealed class Denah
             if(!Terbuka(titik)) continue;
             Ruang.Add(titik);
             if(Isi(titik)=='P') Pintu=titik;
-            if(Isi(titik)=='J') Jam.Add(titik);
         }
         foreach(var titik in Ruang) Berikut(titik,Pintu);
     }

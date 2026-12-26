@@ -1,4 +1,4 @@
-# Kredit Pulang Sebelum Fajar
+# Kredit The Last Knock
 
 Proyek Hairift. Identitas visual, tata ruang, aturan permainan dan cerita disusun untuk proyek ini dengan bantuan Codex. Lingkungan menggunakan model dan tekstur siap pakai. Menu menampilkan adegan tiga dimensi yang dirender langsung.
 
@@ -9,11 +9,15 @@ Proyek Hairift. Identitas visual, tata ruang, aturan permainan dan cerita disusu
 - Kiri dan Kanan adalah default_wood_footstep.1 dan .2 oleh Mito551, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 - Ambil adalah default_dig_metal oleh [yadronoff](https://freesound.org/people/yadronoff/sounds/320397/), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 - Pecah adalah default_break_glass.1 oleh [cmusounddesign](https://freesound.org/people/cmusounddesign/sounds/71947/), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
-- Besi adalah default_metal_footstep.1 oleh [mypantsfelldown](https://freesound.org/people/mypantsfelldown/sounds/398937/), CC0. Efek penunggu diputar dengan nada lebih rendah.
+- Besi adalah default_metal_footstep.1 oleh [mypantsfelldown](https://freesound.org/people/mypantsfelldown/sounds/398937/), CC0. Efek Penyahut diputar dengan nada lebih rendah.
 
 ## Tipografi
 
 [Cormorant Garamond](Judul.txt) dan [Karla](Teks.txt) dari Google Fonts. Keduanya memakai SIL Open Font License 1.1. Versi statis berbobot 500 dihasilkan dari font variabel.
+
+## Penyahut
+
+[Scissorman karya Goth Scarecrow](https://goth-scarecrow.itch.io/scissorman), CC0. Model FBX dan tekstur asli dimuat sebagai Pemburu dan Kulit. Permainan memilih animasi diam, berjalan, berlari dan menyerang. Ukuran, orientasi dan pencahayaan diatur di Unity. Kunci gudang, lilitan kawat dan struktur rumah dirakit di dalam proyek.
 
 ## Model dan tekstur
 
@@ -21,25 +25,29 @@ Proyek Hairift. Identitas visual, tata ruang, aturan permainan dan cerita disusu
 
 - [antique_ceramic_vase_01](https://polyhaven.com/a/antique_ceramic_vase_01) oleh James Ray Cock
 - [ArmChair_01](https://polyhaven.com/a/ArmChair_01) oleh Kirill Sannikov
+- [binder_notebook](https://polyhaven.com/a/binder_notebook) oleh DaDrood
 - [blue_plaster_weathered](https://polyhaven.com/a/blue_plaster_weathered) oleh Amal Kumar
+- [cardboard_box_01](https://polyhaven.com/a/cardboard_box_01) oleh Rahul Chaudhary
 - [ceiling_interior](https://polyhaven.com/a/ceiling_interior) oleh Dimitrios Savva
 - [Chandelier_01](https://polyhaven.com/a/Chandelier_01) oleh Kirill Sannikov
-- [chinese_screen_panels](https://polyhaven.com/a/chinese_screen_panels) oleh Kirill Sannikov
 - [decrepit_wallpaper](https://polyhaven.com/a/decrepit_wallpaper) oleh Rob Tuytel
-- [fancy_picture_frame_01](https://polyhaven.com/a/fancy_picture_frame_01) oleh Rob Tuytel, Rico Cilliers
-- [gothic_statue](https://polyhaven.com/a/gothic_statue) oleh Benny Weimer
 - [GothicBed_01](https://polyhaven.com/a/GothicBed_01) oleh Kirill Sannikov
 - [GothicCabinet_01](https://polyhaven.com/a/GothicCabinet_01) oleh Kirill Sannikov
 - [GothicCommode_01](https://polyhaven.com/a/GothicCommode_01) oleh Kirill Sannikov
 - [herringbone_parquet](https://polyhaven.com/a/herringbone_parquet) oleh Jenelle van Heerden, Sergej Majboroda
 - [large_castle_door](https://polyhaven.com/a/large_castle_door) oleh Tina
 - [oak_wood_planks](https://polyhaven.com/a/oak_wood_planks) oleh Dimitrios Savva
+- [pliers](https://polyhaven.com/a/pliers) oleh PierreB3D
+- [portable_cassette_player](https://polyhaven.com/a/portable_cassette_player) oleh Mateusz Sadek
 - [red_plaster_weathered](https://polyhaven.com/a/red_plaster_weathered) oleh Amal Kumar
 - [Rockingchair_01](https://polyhaven.com/a/Rockingchair_01) oleh Jorge Camacho
 - [round_wooden_table_01](https://polyhaven.com/a/round_wooden_table_01) oleh Ulan Cabanilla
 - [Television_01](https://polyhaven.com/a/Television_01) oleh Gabriel Radić
+- [treasure_chest](https://polyhaven.com/a/treasure_chest) oleh Rico Cilliers
 - [vintage_grandfather_clock_01](https://polyhaven.com/a/vintage_grandfather_clock_01) oleh Yann Kervran, James Ray Cock
 - [vintage_oil_lamp](https://polyhaven.com/a/vintage_oil_lamp) oleh Monsta3D
-- [vintage_pocket_watch](https://polyhaven.com/a/vintage_pocket_watch) oleh Tal Swicegood
+- [vintage_telephone_wall_clock](https://polyhaven.com/a/vintage_telephone_wall_clock) oleh Adrian C
 - [wheelchair_01](https://polyhaven.com/a/wheelchair_01) oleh Garreth Dean
 - [wooden_bookshelf_worn](https://polyhaven.com/a/wooden_bookshelf_worn) oleh Ulan Cabanilla
+- [wooden_crate_01](https://polyhaven.com/a/wooden_crate_01) oleh James Ray Cock
+- [wooden_crate_02](https://polyhaven.com/a/wooden_crate_02) oleh James Ray Cock, Jurita Burger

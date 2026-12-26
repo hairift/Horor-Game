@@ -1,19 +1,35 @@
-# Rencana produksi Pulang Sebelum Fajar
+# Rancangan The Last Knock
 
-## Arahan
-Buat horor orang pertama untuk Windows x64 di Unity. Pemain memulangkan jam milik ibunya ke rumah yang selalu mengulang malam terakhir. Hadirkan satu ancaman yang bisa dipelajari. Penunggu hanya diam ketika disorot. Gunakan bunyi langkah untuk menyampaikan jarak. Pertahankan bidang pandang bersih, tulisan Indonesia dan menu dengan latar adegan permainan.
+## Aturan permainan
 
-## Urutan kerja dan syarat penerimaan
-1. Periksa hak penyebaran berkas sumber. Satukan furnitur antik, tekstur lapuk, musik dan bunyi dengan catatan atribusi.
-2. Susun tiga denah dengan lintasan memutar. Periksa keterhubungan titik awal, semua jam dan pintu. Kenalkan satu jam, tambah jumlah dan kecepatan ancaman secara bertahap.
-3. Terapkan gerak, lari terbatas, senter, interaksi, pengejaran, tangkapan dan ulang bab. Simpan bab yang terbuka.
-4. Uji menu, jeda, pengaturan, kalah, kemajuan dan akhir dalam aplikasi Windows. Periksa log dan gambar pada resolusi laptop.
-5. Kemas aplikasi, kredit dan petunjuk. Cocokkan arsip dengan versi sumber, unggah ke GitHub dan periksa tautan unduhan.
+Pemain harus bisa menyimpulkan tiga hal tanpa penunjuk di sudut layar. Suara di telepon mengetahui letak kunci, suara yang menjawab ketukan keliru, dan rekaman di gudang mengubah arti panggilan itu. Gunakan bunyi, penempatan benda dan kalimat pendek dari Arif. Tampilkan arahan panjang hanya ketika pemain membuka buku catatan.
 
-## Prompt untuk pengembangan berikutnya
+## Denah kerja
 
-> Kembangkan Pulang Sebelum Fajar di Unity 6000.7.1f1 untuk Windows x64. Pertahankan kamera orang pertama, rumah berpanel kayu, motif jam saku dan aturan bahwa sorot senter menghentikan Penunggu. Baca README.md, Dokumentasi/Pengembangan.md dan KREDIT.md. Jalankan versi dasar sebelum mengubahnya. Gunakan bahasa Indonesia untuk nama variabel baru, komentar, petunjuk dan dokumentasi. Pertahankan nama API Unity dan identitas aset asli.
->
-> Rancang satu bab tambahan dengan pilihan rute dan satu mekanik yang memperluas permainan. Misalnya, satu jam dinding berbunyi dan menarik Penunggu selama beberapa detik. Sediakan isyarat visual untuk pemain yang mematikan suara. Tunjukkan efeknya di ruang aman sebelum pemain harus menggunakannya untuk kabur. Jangan menutup semua jalur keluar. Dokumentasikan sumber dan izin distribusi aset baru sebelum memasukkannya ke repo publik.
->
-> Uji pemain yang tidak mengambil jam, kembali ke pintu terlalu dini, kehabisan tenaga, mematikan senter, membuka jeda saat dikejar, tertangkap, mengulang bab dan menutup aplikasi. Tambahkan uji perjalanan dari awal sampai akhir tanpa teleportasi. Jalankan aplikasi Windows, periksa log, gambar menu dan seluruh bab. Laporkan langkah yang benar-benar diuji dan masalah tersisa. Simpan hasil pengembangan terpisah sampai siap dirilis.
+Utara di atas. Setiap sel terbuka berukuran 3,8 meter. Tanda pagar adalah dinding. Titik adalah ruang lintasan.
+
+```
+##.R.##
+##T.C##
+###L###
+...G...
+.#.#.#.
+K.....B
+.#L#L#.
+...F...
+###P###
+```
+
+P adalah pintu utama dan F telepon. K adalah kamar Ibu dan B buku di ruang baca. L adalah lemari persembunyian. G berada tepat sebelum gerbang gudang. Di dalam gudang ada T untuk tang, C untuk peti dan R untuk rekaman Mira.
+
+## Urutan dan risiko
+
+1. **Serambi.** Arif boleh memeriksa kawat sebelum menjawab telepon. Pastikan ia tetap bisa menemukan kunci walaupun tidak mengangkat gagang.
+2. **Kamar dan ruang baca.** Dua petunjuk bisa diambil dalam urutan bebas. Pemburu terbangun saat pemain mengambil kunci atau menjawab telepon. Sediakan putaran kiri dan kanan untuk memutus pengejaran.
+3. **Gerbang.** Anak kunci membuka satu jalan masuk. Derit engsel menarik perhatian musuh. Lemari terdekat memberi kesempatan menghindar.
+4. **Gudang.** Tang dan peti wajib. Buku membantu menebak sandi tanpa mengunci pemain yang sudah memahaminya. Rekaman bersifat pilihan. Bunyi gembok mengundang pemburu.
+5. **Pintu depan.** Kawat dan lubang kunci memerlukan dua tindakan terpisah. Pemain boleh memotong kawat lebih dulu dan kembali mencari kunci. Akhir bergantung pada rekaman.
+
+## Prompt pengembangan selanjutnya
+
+> Mulai dari versi bermain The Last Knock. Baca naskah dan status pekerjaan. Ukur waktu satu pelarian bersama pemain baru dan catat tempat mereka kehilangan arah. Uji apakah pemain memahami balasan ketukan, kapan lampu justru berbahaya dan bagaimana memanfaatkan botol. Dahulukan perbaikan berdasarkan rekaman pengujian. Pertahankan Arif, petunjuk dalam dunia permainan, bahasa Indonesia dan dua akhir. Jaga layar bebas nomor bab, pemisah dekoratif dan garis jingga. Gunakan aset yang mengizinkan redistribusi. Simulasikan rute lengkap, periksa log Windows dan tinjau gambar sebelum merilis perubahan.

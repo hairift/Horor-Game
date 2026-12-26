@@ -1,10 +1,10 @@
-# Galeri permainan
+# The Last Knock
 
-Tangkapan langsung aplikasi Windows pada 1280 × 720. Bagian terakhir memperlihatkan akhir cerita.
+Tangkapan layar aplikasi Windows pada 1280 × 720. Dua gambar terakhir mengungkap akhir cerita.
 
-## Menu utama
+## Menu
 
-![Menu utama](Menu.png)
+![Menu](Menu.png)
 
 ## Pengaturan
 
@@ -18,50 +18,54 @@ Tangkapan langsung aplikasi Windows pada 1280 × 720. Bagian terakhir memperliha
 
 ![Jeda](Jeda.png)
 
-## Bab I • Ruang tunggu
+## Serambi
 
-![Bab I • Ruang tunggu](Bab1.png)
+![Serambi](Serambi.png)
 
-## Jam pertama
+## Telepon
 
-![Jam pertama](Jam1.png)
+![Telepon](Telepon.png)
 
-## Penunggu
+## Kunci
 
-![Penunggu](Penunggu.png)
+![Kunci](Kunci.png)
 
-## Saat tertangkap
+## Catatan
 
-![Saat tertangkap](Kalah.png)
+![Catatan](Catatan.png)
 
-## Pintu keluar
+## Lemari
 
-![Pintu keluar](Pintu.png)
+![Lemari](Lemari.png)
 
-## Memasuki Sayap biru
+## Penyahut
 
-![Memasuki Sayap biru](Peralihan0.png)
+![Penyahut](Penyahut.png)
 
-## Bab II • Sayap biru
+## Kalah
 
-![Bab II • Sayap biru](Bab2.png)
+![Kalah](Kalah.png)
 
-## Jam di Sayap biru
+## Gudang
 
-![Jam di Sayap biru](Jam2.png)
+![Gudang](Gudang.png)
 
-## Memasuki Kamar terakhir
+## Peti
 
-![Memasuki Kamar terakhir](Peralihan1.png)
+![Peti](Peti.png)
 
-## Bab III • Kamar terakhir
+## Rekaman
 
-![Bab III • Kamar terakhir](Bab3.png)
+![Rekaman](Rekaman.png)
 
-## Jam di Kamar terakhir
+## Kawat
 
-![Jam di Kamar terakhir](Jam3.png)
+![Kawat](Kawat.png)
 
-## Akhir cerita
+## Panggilan
 
-![Akhir cerita](Tamat.png)
+![Panggilan](Panggilan.png)
+
+## Ketukan
+
+![Ketukan](Ketukan.png)
