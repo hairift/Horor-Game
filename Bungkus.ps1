@@ -1,0 +1,18 @@
+$ErrorActionPreference = 'Stop'
+Set-Location $PSScriptRoot
+if (!(Select-String -Path bangun.log -Pattern 'RILIS BERHASIL' -Quiet)) { throw 'Build belum berhasil' }
+if (!(Select-String -Path uji.log -Pattern 'UJI SELESAI' -Quiet) -or (Select-String -Path uji.log -Pattern 'Exception:' -Quiet)) { throw 'Pengujian belum selesai' }
+$asal = Join-Path $PSScriptRoot 'Hasil/Pulang'
+$tujuan = Join-Path $PSScriptRoot ('Hasil/Paket-' + [guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $tujuan | Out-Null
+foreach ($nama in 'Pulang.exe','Pulang_Data','MonoBleedingEdge','UnityCrashHandler64.exe','D3D12') {
+    Copy-Item -LiteralPath (Join-Path $asal $nama) -Destination $tujuan -Recurse
+}
+Copy-Item "$asal/*.dll" -Destination $tujuan
+Copy-Item KREDIT.md,Efek.txt,Judul.txt,Teks.txt,Logo.png -Destination $tujuan
+Copy-Item Dokumentasi/Pulang.ico,Dokumentasi/LogoGelap.png -Destination $tujuan
+$petunjuk = Get-Content README.md | Where-Object { $_ -notmatch '^!|^\*\*\[|^\[Logo' }
+$petunjuk | Set-Content (Join-Path $tujuan 'Mulai di sini.txt') -Encoding utf8
+$arsip = Join-Path $PSScriptRoot 'Hasil/Pulang-Sebelum-Fajar-Windows-x64.zip'
+Compress-Archive -Path "$tujuan/*" -DestinationPath $arsip -Force
+Get-FileHash -Algorithm SHA256 -Path $arsip | Format-List
