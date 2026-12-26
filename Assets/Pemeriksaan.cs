@@ -59,276 +59,123 @@ public partial class Permainan
         Ubah(Tahap.Kredit);
         yield return Potret("Kredit");
         Mulai();
-        Ubah(Tahap.Jeda);
-        yield return Potret("Jeda");
-        Ubah(Tahap.Main);
+        yield return Potret("Prolog");
+        Lanjut();Lanjut();Lanjut();
         Lihat(0);
         yield return Potret("Serambi");
-        Jalan(3,1);
-        Lihat(0,8);
-        Gunakan();
-        yield return Potret("Telepon");
+        void Ke(int x,int y)
+        {
+            var akhir=new Vector2Int(x,y);
+            for(int i=0;i<65 && Sel(transform.position)!=akhir;i++)
+            {
+                var langkah=rumah.denah.Berikut(Sel(transform.position),akhir);
+                Jalan(langkah.x,langkah.y);
+            }
+            Lihat(0,8);
+            Pastikan(Sel(transform.position)==akhir,"Tiba "+akhir);
+        }
+        Ke(3,1); Gunakan();
+        Ke(0,1); Gunakan();
         Lihat(90);
-        Lempar();
-        Pastikan(lempar==2 && ingatan>0 && tujuan.x>3,"Botol mengalihkan pemburu");
-        Jalan(2,1);
-        Jalan(2,2);
-        Lihat(90);
-        Gunakan();
-        Pastikan(sembunyi,"Bersembunyi");
-        yield return Potret("Lemari");
-        Perbarui(.02f,true);
-        Jalan(2,3);
-        Jalan(2,5);
-        Jalan(3,5);
-        Lihat(0);
-        Gunakan();
-        Pastikan(!pintuGudang,"Gudang masih terkunci");
-        rumah.penunggu.position=Pusat(rumah.gudang)+Vector3.right*3.35f;
-        rumah.penunggu.rotation=Quaternion.Euler(0,-90,0);
-        sisaPesan=0;
-        waktu=16;
-        Lihat(90);
-        for(int i=0;i<6;i++) Perbarui(.025f,false);
-        petunjuk="";
+        var m=rumah.penjaga;
+        m.Tempat(transform.position+Vector3.right*3-Vector3.up*transform.position.y);
+        m.badan.rotation=Quaternion.Euler(0,-90,0);
         yield return Potret("Penyahut");
-        for(int i=0;i<120 && tahap==Tahap.Main;i++) Perbarui(.025f,false);
-        Pastikan(tahap==Tahap.Serang,"Serangan");
-        yield return new WaitForSecondsRealtime(1.2f);
+        Tembak();AturSenjata(.01f);
+        Pastikan(m.lumpuh>0 && peluru==3,"Pistol melumpuhkan");
+        yield return Potret("Tembakan");
+        m.Rebah(8);
+        Pastikan(m.lumpuh==0,"Bangkit");
+        m.Tempat(Pusat(m.asal));
+        AturSenjata(.55f);
+        sisaPesan=0;
+        foreach(int nomor in new[]{1,2,3})
+        {
+            var musuh=kawanan[nomor];
+            musuh.Tempat(Pusat(new(1,1))-Vector3.right*1.25f);
+            musuh.badan.rotation=Quaternion.Euler(0,270,0);
+            Lihat(90,nomor==2?22:9);
+            yield return Potret(nomor==1?"Pasien":nomor==2?"Pelacak":"Boneka");
+            musuh.Tempat(Pusat(musuh.asal));
+        }
+        AturSenjata(1);IsiUlang();AturSenjata(2);
+        Pastikan(peluru==4 && cadangan==3,"Isi ulang");
+        Ke(0,3);Gunakan();
+        Ke(0,5);Gunakan();
+        Ke(6,3);Gunakan();
+        yield return Potret("Catatan");
+        Ubah(Tahap.Main);
+        Ke(3,5);Gunakan();
+        Physics.SyncTransforms();
+        Ke(2,7);Gunakan();
+        Ke(4,7);Gunakan();
+        yield return Potret("Peti");
+        kode="111";CobaKode();Pastikan(!kuningan,"Sandi salah");
+        kode="317";CobaKode();
+        Ke(3,8);Gunakan();
+        Ke(7,10);Gunakan();
+        Lihat(270);
+        yield return Potret("Gudang");
+        Tembak();Pastikan(isi[2]==1,"Senapan");
+        Ke(4,12);Gunakan();
+        Ke(0,11);Gunakan();
+        Ke(3,0);Lihat(180);Gunakan();
+        Ke(9,5);Gunakan();
+        Ke(9,3);Gunakan();
+        yield return Potret("Radio");
+        JawabRadio(true);Pastikan(!siaran,"Suara tiruan");
+        JawabRadio(false);
+        Ke(12,4);Lihat(0);sisaPesan=0;
+        yield return Potret("Klinik");
+        Ke(14,8);Lihat(180);sisaPesan=0;yield return Potret("Sari");
+        Ke(14,7);Gunakan();
+        Ke(12,13);Gunakan();
+        Ke(15,15);Gunakan();
+        Ubah(Tahap.Peta);yield return Potret("Peta");
+        Ubah(Tahap.Tas);yield return Potret("Tas");
+        Ubah(Tahap.Main);
+        Ke(15,1); Gunakan();
+        Pastikan(tahap==Tahap.Garasi,"Tempat evakuasi");
+
+        foreach(var musuh in kawanan) musuh.Jatuh(150);
+        for(int i=0;i<1000;i++) Ancaman(.05f);
+        Pastikan(Selamat==4,"Empat penyintas tiba");
+        yield return Potret("Garasi");
+        for(int i=0;i<3;i++)
+        {
+            Ubah(Tahap.Garasi);Berangkat(i);
+            Pastikan(penumpang==(i==0?1:i==1?3:4),"Kapasitas "+i);
+        }
+        yield return Potret("Epilog");Lanjut();Lanjut();yield return Potret("Akhir");
+        Ubah(Tahap.Main);
+        var o=orang[0];
+        o.aman=false;o.badan.gameObject.SetActive(true);
+        o.Tempat(Pusat(new(14,1)));
+        m.Rebah(160);m.Tempat(o.badan.position+Vector3.forward*.4f);
+        for(int i=0;i<4;i++){m.jeda=0;o.Tempat(Pusat(new(14,1)));Ancaman(.01f);}
+        Pastikan(o.nyawa==0,"Penyintas bisa gugur");
+        m.Tempat(Pusat(garasi)+Vector3.forward);
+        m.jeda=kebal=0;Ancaman(.01f);
+        Pastikan(nyawa<100,"Arif terluka");Rawat();Pastikan(nyawa==100,"P3K");
+        PilihAlat(3);Lihat(0);Tembak();Pastikan(m.lumpuh>0,"Pisau");
+        m.Rebah(4);m.jeda=kebal=0;nyawa=1;Ancaman(.01f);
+        Pastikan(tahap==Tahap.Serang,"Serangan terakhir");
+        yield return Potret("Serangan");
+        Ubah(Tahap.Kalah);
         yield return Potret("Kalah");
-        // Pisahkan pengujian gerak dan teka-teki dari simulasi pemburu.
-        for(int putaran=0;putaran<4;putaran++)
-        {
-            Mulai();
-            Jalan(3,1);
-            Jalan(0,1);
-            if(putaran>=2)
-            {
-                Lihat(180);
-                Gunakan();
-                Pastikan(pistol,"Pistol dari lemari");
-                yield return Potret("Pistol");
-                Ubah(Tahap.Arsip);
-                yield return Potret("BukuJaga");
-                Ubah(Tahap.Main);
-            }
-            Jalan(0,3);
-            waktu=16;
-            sisaPesan=0;
-            Lihat(-90,34);
-            if(putaran==0) yield return Potret("Kunci");
-            Gunakan();
-            Pastikan(kunci,"Kunci di kamar");
-            if(putaran>=2)
-            {
-                Jalan(0,5);
-                Lihat(0,20);
-                Gunakan();
-                Pastikan(sekring,"Sekring dari kotak alat");
-                Jalan(0,3);
-            }
-            Jalan(6,3);
-            Lihat(90,23);
-            Gunakan();
-            Pastikan(buku && tahap==Tahap.Catatan,"Buku Ibu");
-            if(putaran==0) yield return Potret("Catatan");
-            Ubah(Tahap.Main);
-            Jalan(6,5);
-            Jalan(3,5);
-            Lihat(0);
-            Gunakan();
-            Pastikan(pintuGudang,"Pintu gudang terbuka");
-            Jalan(3,7);
-            Lihat(270,8);
-            if(putaran==0) yield return Potret("Gudang");
-            Jalan(2,7);
-            Lihat(-90,24);
-            Gunakan();
-            Pastikan(tang,"Tang");
-            if(putaran>=1)
-            {
-                Jalan(3,7);
-                Jalan(3,8);
-                Lihat(0,32);
-                if(putaran==1) yield return Potret("Rekaman");
-                Gunakan();
-                Jalan(3,7);
-            }
-            Jalan(4,7);
-            Lihat(90,14);
-            Gunakan();
-            kode="123";
-            CobaKode();
-            Pastikan(!kuningan,"Sandi salah ditolak");
-            Lihat(90,14);
-            Gunakan();
-            if(putaran==0) yield return Potret("Peti");
-            kode="317";
-            CobaKode();
-            Pastikan(kuningan,"Sandi benar");
-            Jalan(3,7);
-            Jalan(3,5);
-            if(putaran>=2)
-            {
-                Jalan(9,5);
-                Lihat(0,15);
-                Gunakan();
-                Pastikan(listrik,"Arus tersambung");
-                Jalan(9,3);
-                Lihat(90,20);
-                yield return Potret("Radio");
-                Gunakan();
-                Pastikan(tahap==Tahap.Radio,"Sambungan radio");
-                yield return Potret("Jawaban");
-                JawabRadio(putaran==3);
-                Pastikan(siaran,"Siaran terkirim");
-                Jalan(9,1);
-                Jalan(8,1);
-                Lihat(180,17);
-                Gunakan();
-                Pastikan(cadangan==8,"Peluru tambahan");
-                Jalan(4,1);
-            }
-            else
-            {
-                Jalan(4,5);
-                Jalan(4,1);
-            }
-            Jalan(3,1);
-            Jalan(3,0);
-            for(int i=0;i<6;i++) Gerak(Vector3.back,false,.02f);
-            Lihat(180);
-            if(putaran==0) yield return Potret("Kawat");
-            Gunakan();
-            Pastikan(putus,"Kawat terpotong");
-            Lihat(180);
-            Gunakan();
-            Pastikan(tahap==Tahap.Tamat && rekaman==(putaran>=1) && siaran==(putaran>=2) && tertipu==(putaran==3),"Akhir cerita "+putaran);
-            yield return Potret(tertipu?"Pinjaman":siaran?"Pos":rekaman?"Ketukan":"Panggilan");
-        }
-        yield return UjiSenjata();
-        bool bebas=false;
-        foreach(float jeda in new[]{0f,4f,8f,13f,19f,25f})
-        {
-            bebas=Pelarian(jeda);
-            Debug.Log("Pelarian "+jeda+" "+bebas+" "+tubuh.transform.position);
-            yield return null;
-            if(bebas) break;
-        }
-        Pastikan(bebas,"Lolos saat diburu");
+        Mulai();
+        Lanjut();Lanjut();Lanjut();
+        Pastikan(!Physics.Raycast(transform.position,Vector3.forward,.1f),"Serambi terbuka");
+        Pastikan(Physics.Linecast(Pusat(rumah.gudang)+Vector3.up,Pusat(new(3,6))+Vector3.up),"Gudang masih terkunci");
+        aktif=true;
+        m=rumah.penjaga;
+        m.Tempat(Pusat(new(3,1)));
+        float sebelum=Jarak(transform.position,m.badan.position);
+        for(int i=0;i<20;i++) Ancaman(.025f);
+        Pastikan(Jarak(transform.position,m.badan.position)<sebelum,"Monster mengejar");
+        Mulai();
+        Pastikan(nyawa==100 && !pistol && Selamat==0 && tahap==Tahap.Prolog,"Mulai ulang bersih");
         Debug.Log("UJI SELESAI");
         Application.Quit();
-    }
-    IEnumerator UjiSenjata()
-    {
-        Mulai();
-        Jalan(3,1);
-        AmbilPistol();
-        waktu=20;
-        sisaPesan=0;
-        bidik=true;
-        rumah.penunggu.position=Pusat(new(3,3));
-        Lihat(0);
-        Tembak();
-        Pastikan(lumpuh<=0 && peluru==3,"Dinding menahan peluru");
-        AturSenjata(.5f);
-        rumah.penunggu.position=Pusat(new(4,1));
-        rumah.penunggu.rotation=Quaternion.Euler(0,-90,0);
-        Lihat(90,7);
-        Tembak();
-        Pastikan(lumpuh>0,"Penyahut pingsan");
-        for(int i=0;i<18;i++) Perbarui(.04f,false);
-        yield return new WaitForSecondsRealtime(.7f);
-        AturSenjata(.5f);
-        bidik=false;
-        tunduk=15;
-        Pandang();
-        AturSenjata(.5f);
-        petunjuk="";
-        yield return Potret("Pingsan");
-        for(int i=0;i<162;i++) Perbarui(.04f,false);
-        Pastikan(lumpuh<=0,"Penyahut bangkit");
-        rumah.penunggu.position=Pusat(new(0,5));
-        foreach(var lawan in new[]{gema,pendobrak})
-        {
-            lawan.Muncul(new(4,1));
-            Lihat(90,6);
-            for(int i=0;i<5;i++) Perbarui(.04f,false);
-            petunjuk="";
-            yield return Potret(lawan.nama);
-            Tembak();
-            Pastikan(lawan.pingsan>0,lawan.nama+" pingsan");
-            var awal=lawan.badan.position;
-            for(int i=0;i<80;i++) lawan.Bergerak(.04f,transform.position,true,false);
-            Pastikan(awal==lawan.badan.position,lawan.nama+" berhenti");
-            bool kena=false;
-            for(int i=0;i<280 && !kena;i++) kena=lawan.Bergerak(.04f,transform.position,true,false);
-            Pastikan(kena && lawan.Bangun,lawan.nama+" bangkit dan menyerang");
-            lawan.badan.gameObject.SetActive(false);
-            AturSenjata(.5f);
-        }
-        Pastikan(peluru==0,"Empat tembakan");
-        IsiUlang();
-        AturSenjata(2);
-        Pastikan(peluru==4 && cadangan==0,"Isi ulang");
-        foreach(bool melayang in new[]{true,false})
-        {
-            Mulai();
-            Jalan(3,1);
-            aktif=true;
-            (melayang?gema:pendobrak).Muncul(new(4,1));
-            for(int i=0;i<150 && tahap==Tahap.Main;i++) Perbarui(.04f,false);
-            Pastikan(luka==2 && tahap==Tahap.Serang && penyebab==(melayang?"Gema":"Pendobrak"),"Dua serangan "+penyebab);
-            yield return null;
-        }
-    }
-    // Ulangi lintasan sambil memperbarui posisi pemburu pada setiap langkah.
-    bool Pelarian(float tunda)
-    {
-        Mulai();
-        senter.enabled=false;
-        bool Tuju(int x,int z)
-        {
-            var tujuanJalan=Pusat(new Vector2Int(x,z));
-            for(int i=0;i<350;i++)
-            {
-                if(tahap!=Tahap.Main) return false;
-                var selisih=tujuanJalan-tubuh.transform.position;
-                selisih.y=0;
-                if(selisih.magnitude<.13f) return true;
-                Gerak(selisih.normalized,bahaya>.21f && tenaga>.05f,.04f);
-                Perbarui(.04f,false);
-            }
-            return false;
-        }
-        if(!Tuju(3,1) || !Tuju(0,1) || !Tuju(0,3)) return false;
-        Perbarui(.04f,true);
-        for(float t=0;t<tunda;t+=.04f) Perbarui(.04f,false);
-        if(!Tuju(0,5) || !Tuju(3,5)) return false;
-        Perbarui(.04f,true);
-        if(!pintuGudang || !Tuju(3,7) || !Tuju(2,7)) return false;
-        Perbarui(.04f,true);
-        if(!Tuju(4,7)) return false;
-        Perbarui(.04f,true);
-        if(tahap!=Tahap.Sandi) return false;
-        kode="317";
-        CobaKode();
-        if(!Tuju(3,7) || !Tuju(3,6)) return false;
-        if(bahaya<.4f)
-        {
-            Perbarui(.04f,true);
-            for(int i=0;i<240;i++) Perbarui(.04f,false);
-            if(sembunyi) Perbarui(.04f,true);
-            senter.enabled=false;
-        }
-        if(!Tuju(3,5) || !Tuju(4,5) || !Tuju(4,1) || !Tuju(3,1) || !Tuju(3,0)) return false;
-        for(int i=0;i<5;i++)
-        {
-            Gerak(Vector3.back,false,.04f);
-            Perbarui(.04f,false);
-        }
-        Perbarui(.04f,true);
-        Perbarui(.04f,true);
-        return tahap==Tahap.Tamat;
     }
 }

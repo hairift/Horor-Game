@@ -16,7 +16,7 @@ public static class Terbit
         EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(lokasi,true) };
         PlayerSettings.productName = "The Last Knock";
         PlayerSettings.companyName = "Hairift";
-        PlayerSettings.bundleVersion = "0.3.0";
+        PlayerSettings.bundleVersion = "0.4.0";
         PlayerSettings.fullScreenMode = FullScreenMode.Windowed;
         PlayerSettings.defaultScreenWidth = 1280;
         PlayerSettings.defaultScreenHeight = 720;

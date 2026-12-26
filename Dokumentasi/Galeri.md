@@ -1,6 +1,6 @@
-# The Last Knock
+# Galeri versi 0.4.0
 
-Tangkapan langsung versi 0.3.0 pada Windows, 1280 × 720. Empat gambar terakhir mengungkap akhir cerita.
+Tangkapan dari aplikasi Windows pada 1280 × 720. Uji otomatis memosisikan beberapa musuh di lorong yang sama agar wujud masing-masing terlihat. Bagian terakhir memuat bocoran.
 
 ## Menu
 
@@ -14,94 +14,82 @@ Tangkapan langsung versi 0.3.0 pada Windows, 1280 × 720. Empat gambar terakhir 
 
 ![Kredit](Kredit.png)
 
-## Jeda
+## Prolog
 
-![Jeda](Jeda.png)
+![Prolog](Prolog.png)
 
 ## Serambi
 
 ![Serambi](Serambi.png)
 
-## Telepon
+## Penyahut
 
-![Telepon](Telepon.png)
+![Penyahut](Penyahut.png)
 
-## Pistol
+## Tembakan
 
-![Pistol](Pistol.png)
+![Tembakan](Tembakan.png)
 
-## Buku jaga Ayah
+## Pasien
 
-![BukuJaga](BukuJaga.png)
+![Pasien](Pasien.png)
 
-## Kunci
+## Pelacak
 
-![Kunci](Kunci.png)
+![Pelacak](Pelacak.png)
+
+## Boneka
+
+![Boneka](Boneka.png)
 
 ## Catatan
 
 ![Catatan](Catatan.png)
 
-## Lemari
+## Peti
 
-![Lemari](Lemari.png)
-
-## Penyahut
-
-![Penyahut](Penyahut.png)
-
-## Penyahut pingsan
-
-![Pingsan](Pingsan.png)
-
-## Gema
-
-![Gema](Gema.png)
-
-## Pendobrak
-
-![Pendobrak](Pendobrak.png)
-
-## Kalah
-
-![Kalah](Kalah.png)
+![Peti](Peti.png)
 
 ## Gudang
 
 ![Gudang](Gudang.png)
 
-## Peti
-
-![Peti](Peti.png)
-
-## Rekaman
-
-![Rekaman](Rekaman.png)
-
 ## Radio
 
 ![Radio](Radio.png)
 
-## Balasan radio
+## Klinik
 
-![Jawaban](Jawaban.png)
+![Klinik](Klinik.png)
 
-## Kawat
+## Sari
 
-![Kawat](Kawat.png)
+![Sari](Sari.png)
 
-## Panggilan kedua
+## Peta
 
-![Panggilan](Panggilan.png)
+![Peta](Peta.png)
 
-## Satu ketukan
+## Tas
 
-![Ketukan](Ketukan.png)
+![Tas](Tas.png)
 
-## Suara pinjaman
+## Garasi
 
-![Pinjaman](Pinjaman.png)
+![Garasi](Garasi.png)
 
-## Pos tujuh belas
+## Epilog
 
-![Pos](Pos.png)
+![Epilog](Epilog.png)
+
+## Akhir
+
+![Akhir](Akhir.png)
+
+## Serangan
+
+![Serangan](Serangan.png)
+
+## Kalah
+
+![Kalah](Kalah.png)

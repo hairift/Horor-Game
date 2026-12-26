@@ -1,30 +1,13 @@
-# Pengujian The Last Knock 0.3.0
+# Pengujian versi 0.4.0
 
-Lingkungan acuan memakai Windows 11 x64, Unity 6000.7.1f1, AMD Radeon Vega 8 dan Direct3D 11 pada 1280 × 720. Mode uji berjalan dalam aplikasi Windows dengan argumen `-ujiRumah`. Pemeriksaan struktur proyek mencakup 244 berkas dan tidak menemukan kesalahan referensi.
+Build Windows x64 dijalankan pada Direct3D 11 dengan resolusi 1280 × 720. Log memuat 60 pemeriksaan berhasil, termasuk kedatangan dan interaksi di tiap tujuan. Sebanyak 23 gambar tersimpan. Tidak ada pengecualian atau kegagalan pemuatan yang tercatat pada pengujian terakhir.
 
-## Pemeriksaan otomatis
+- Membuka komik hingga serambi, memeriksa telepon, mengambil pistol dan mengisi ulang.
+- Memeriksa jalur ke kunci, sekring, ruang baca, gudang, peti, kaset, senapan dan obat. Mencoba sandi salah lalu benar.
+- Menguji dua jawaban radio, mencari empat orang, mengaktifkan garasi dan memeriksa kapasitas ketiga kendaraan.
+- Menguji pingsan, bangkit, pengejaran, gugurnya penyintas, luka Arif, pemulihan, pisau, serangan terakhir dan mulai ulang.
+- Memeriksa pintu gudang saat terkunci dan jalur serambi.
 
-| Skenario | Syarat lulus |
-| --- | --- |
-| Serambi dan lemari | Arif mencapai telepon, dapat mengalihkan musuh dengan botol dan masuk lemari. Gerbang gudang tetap terkunci tanpa anak kunci. |
-| Jalur benda | CharacterController mencapai setiap belokan, tetap di lantai dan dapat memicu interaksi. |
-| Gembok | Kombinasi salah ditolak. Kombinasi benar memberi kunci kuningan. |
-| Pistol | Lemari memberi pistol. Dinding menghalangi tembakan. Empat tembakan mengosongkan pistol. Isi ulang memindahkan empat peluru dari cadangan. |
-| Penyahut | Penyahut menangkap pemain dalam jarak dekat. Pada pengujian terpisah, satu tembakan menghentikannya dan waktu pingsan habis setelah tujuh detik. |
-| Gema dan Pendobrak | Masing-masing tumbang setelah satu tembakan, berhenti bergerak, lalu bangun dan kembali menyerang. Dua serangan yang melukai Arif harus menghasilkan tahap kalah. |
-| Radio | Temukan sekring dan kaset, nyalakan arus, balas radio dan periksa peluru tambahan di sayap timur. |
-| Akhir | Ulangi jalur dengan dan tanpa rekaman, lalu dengan dua jawaban radio. Pastikan status akhir yang dihasilkan sesuai pilihan. |
-| Pelarian | Jalankan rute dari serambi ke kamar, gudang dan kembali ke pintu depan dengan musuh aktif, tanpa mengambil pistol. |
-| Arsip | Uji integritas ZIP dan bandingkan setiap berkas aplikasi dengan hasil build. |
+Pengendali uji menggerakkan Arif mengikuti pusat petak melalui pengendali fisik. Waktu musuh tidak berjalan seperti sesi normal selama perpindahan otomatis. Musuh dilumpuhkan sementara saat memeriksa apakah keempat penyintas mencapai garasi. Serangan musuh diuji terpisah. Pemeriksaan ini belum membuktikan keseimbangan pertarungan dalam sesi manusia penuh atau kinerja pada perangkat lain.
 
-Untuk mengisolasi kesalahan interaksi, empat rute cerita mempercepat perpindahan melalui pengendali pemain dan memperbarui musuh saat berinteraksi. Uji pelarian terpisah menjalankan semua pengejar yang sudah terbangun dengan interval simulasi 0,04 detik. Uji pertempuran menempatkan musuh pada jarak terkendali. Masukan dipanggil melalui kode, bukan klik fisik.
-
-## Batas pengujian
-
-Gambar di [galeri](Galeri.md) berasal dari aplikasi Windows. Keberhasilan satu rute tidak mengukur tingkat kesulitan untuk pemain baru. Kompatibilitas lintas perangkat, kenyamanan membidik dan keseimbangan jumlah peluru masih perlu diuji oleh pemain. Lihat [pekerjaan berikutnya](../PEKERJAAN.md).
-
-## Hasil pada Windows
-
-Build melaporkan RILIS BERHASIL. Seluruh pemeriksaan permainan di atas mencapai UJI SELESAI, termasuk dua serangan yang menyebabkan kekalahan untuk masing-masing musuh baru. Ada 26 tangkapan layar unik. Dalam simulasi pelarian tanpa pistol, tiga percobaan pertama dengan jeda 0, 4 dan 8 detik gagal. Percobaan keempat dengan jeda 13 detik berhasil. Jeda dihitung sejak pengambilan kunci gudang. Angka ini hanya berlaku untuk rute simulasi.
-
-Dua model tambahan memakai animasi tulang yang dihitung saat permainan berjalan. Posisi tubuh yang terjatuh masih bisa beririsan dengan furnitur di lorong sempit.
+Gunakan perintah di [panduan pengembangan](Pengembangan.md). Periksa penanda UJI SELESAI dan buka [galeri](Galeri.md).

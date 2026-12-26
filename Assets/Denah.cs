@@ -5,15 +5,22 @@ public sealed class Denah
 {
     // Baris pertama berada di selatan. Huruf menandai isi ruangan.
     readonly string[] baris = {
-        "###P###",
-        "L..F..a.A.",
-        "b#k#k#s##k",
-        "K..t..B##V",
-        ".#.#.#.##.",
-        "M..G..r..D",
-        "###k###",
-        "##T.C##",
-        "##.R.##"
+        "###P#########....",
+        "L..F..a.A.###..X.",
+        "b#k#k#s##k####.##",
+        "K..t..B##V##H#.##",
+        ".#.#.#.##........",
+        "M..G..r..D##.###.",
+        "###k########.###.",
+        "##T.C##.H....#J#.",
+        "##.R.#######.#.#.",
+        "##.#.####........",
+        "...#...S#.#.##.#.",
+        "N#.###.##.#.##.#H",
+        ".#..H..##.#.##.#.",
+        "...##.###...I..#.",
+        "##....#####.####.",
+        "###########....U."
     };
     public const float Ukuran = 3.8f;
     public static readonly Vector2Int[] Arah = {Vector2Int.up,Vector2Int.right,Vector2Int.down,Vector2Int.left};

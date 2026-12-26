@@ -12,10 +12,10 @@ public sealed class Rumah
     public readonly Light merah;
     readonly Dictionary<string,Material> bahan = new();
     public readonly Transform gerbang;
-    public readonly Animation gerakan;
+    public readonly Arwah penjaga;
     public readonly GameObject kawat;
     public readonly Vector2Int gudang=new(3,5);
-    string terakhir;
+
     const string Kayu="oak_wood_planks";
 
     static readonly Color hangat = new(1,.54f,.23f);
@@ -38,40 +38,9 @@ public sealed class Rumah
         }
         gerbang=Model("large_castle_door",Pusat(gudang)+Vector3.forward*1.9f,180,3.08f,3.05f,.39f);
         Lampu(gerbang.position+new Vector3(0,2,-1),dingin,4,2.4f);
-        penunggu=new GameObject("Penyahut").transform;
-        penunggu.SetParent(akar.transform);
-        penunggu.position=Pusat(new(6,5));
-        var poros=new GameObject("Arah hadap").transform;
-        poros.SetParent(penunggu,false);
-        var makhluk=Object.Instantiate(Resources.Load<GameObject>("Pemburu"),poros);
-        var kulit=makhluk.GetComponentInChildren<SkinnedMeshRenderer>();
-        kulit.updateWhenOffscreen=true;
-        kulit.sharedMaterial=Bahan("Kulit");
-        var batas=kulit.bounds;
-        makhluk.transform.position-=batas.center-Vector3.up*batas.extents.y-penunggu.position;
-        penunggu.localScale=Vector3.one*(2.15f/batas.size.y);
-        poros.localRotation=Quaternion.Euler(0,90,0);
-        gerakan=makhluk.GetComponentInChildren<Animation>();
-        if(!gerakan) gerakan=makhluk.AddComponent<Animation>();
-        gerakan.cullingType=AnimationCullingType.AlwaysAnimate;
-        foreach(var klip in Resources.LoadAll<AnimationClip>("Pemburu"))
-        {
-            if(klip.name.StartsWith("__")) continue;
-            var nama=klip.name.Split('_')[^1];
-            gerakan.AddClip(klip,nama);
-            gerakan[nama].wrapMode=nama=="Hit"?WrapMode.ClampForever:nama=="ChargeAttack"?WrapMode.Once:WrapMode.Loop;
-            Debug.Log("Gerak "+nama+" "+klip.length);
-        }
-        Animasi("Idle");
+        penjaga=new Arwah(this,"hooded_figure","Penyahut",6,5,2.12f,3.05f);
+        penunggu=penjaga.badan;
         merah=Lampu(penunggu.position, new Color(1,.085f,.025f),4,3);
-    }
-
-    public void Animasi(string nama)
-    {
-        if(terakhir==nama) return;
-        terakhir=nama;
-        if(!gerakan[nama]) throw new System.Exception("Animasi hilang "+nama);
-        gerakan.CrossFade(nama,.12f);
     }
 
     public Transform BuatPistol()
@@ -100,15 +69,26 @@ public sealed class Rumah
         return poros;
     }
 
-    Material Bahan(string nama)
+    public Material Bahan(string nama)
     {
         if(bahan.TryGetValue(nama,out var hasil)) return hasil;
         hasil=new Material(Resources.Load<Shader>("Permukaan"));
         hasil.mainTexture=Resources.Load<Texture2D>(nama);
         var relief=Resources.Load<Texture2D>(nama+"_n");
         if(relief) hasil.SetTexture("_Benturan",relief);
+        if(nama=="square_tiled_wall") hasil.color=new Color(.35f,.57f,.51f);
+        if(nama=="Baja")
+        {
+            hasil.mainTexture=Resources.Load<Texture2D>("ceiling_interior");
+            hasil.color=new Color(.12f,.14f,.15f);
+        }
+        if(nama=="fish_knife") hasil.color=Color.gray*.58f;
         if(nama==Kayu) hasil.color=new Color(.39f,.28f,.21f);
-        if(nama=="Kulit") hasil.color=new Color(.54f,.47f,.42f);
+        if(nama.EndsWith("_atlas"))
+        {
+            hasil.mainTexture.filterMode=FilterMode.Point;
+            hasil.color=nama=="hooded_figure_atlas"?new Color(.86f,.59f,.5f):new Color(.59f,.54f,.49f);
+        }
         if(nama=="service_pistol") hasil.color=new Color(.43f,.45f,.46f);
         bahan.Add(nama,hasil);
         return hasil;
@@ -136,7 +116,7 @@ public sealed class Rumah
     }
 
     // Poros tiap FBX berbeda. Ukur batas gabungan sebelum menyelaraskan kaki.
-    Transform Model(string nama,Vector3 dasar,float sudut,float tinggi,float lebar,float dalamnya,bool padat=true)
+    public Transform Model(string nama,Vector3 dasar,float sudut,float tinggi,float lebar,float dalamnya,bool padat=true)
     {
         var induk=new GameObject(nama).transform;
         induk.SetParent(akar.transform);
@@ -182,8 +162,13 @@ public sealed class Rumah
     {
         Vector3 pusat=Pusat(sel);
         char isi=denah.Isi(sel);
-        Balok(pusat-Vector3.up*.1f,new(Ukuran,.2f,Ukuran),0,"herringbone_parquet",true);
+        Balok(pusat-Vector3.up*.1f,new(Ukuran,.2f,Ukuran),0,sel.x>=10 && sel.y>2?"worn_tile_floor":sel.y>=6 || sel.x>=10?"concrete_floor_damaged_01":"herringbone_parquet",true);
         Balok(pusat+Vector3.up*3.55f,new(Ukuran,.2f,Ukuran),0,"ceiling_interior",true);
+        if(sel.x>=10 || sel.y>=9 || sel.y>=7 && sel.x>=7)
+        {
+            Sayap(sel,pusat,isi);
+            return;
+        }
         bool terisi=false;
         for(int i=0;i<4;i++)
         {
@@ -275,6 +260,80 @@ public sealed class Rumah
             Model("Chandelier_01",pusat+Vector3.up*2.52f,0,.93f,1.35f,1.35f,false);
             Lampu(pusat+Vector3.up*2.41f,sel.x>6?new Color(.32f,.64f,.56f):isi=='P'||sel.x%2==0?hangat:dingin,5.3f,1.65f);
         }
+    }
+
+    void Sayap(Vector2Int sel,Vector3 pusat,char isi)
+    {
+        bool klinik=sel.x>=9 && sel.y>=3;
+        int pola=sel.x*7+sel.y;
+        bool ada=false;
+        for(int i=0;i<4;i++)
+        {
+            if(denah.Terbuka(sel+Arah[i])) continue;
+            var depan=new Vector3(Arah[i].x,0,Arah[i].y);
+            var sisi=Vector3.Cross(Vector3.up,depan);
+            var tepi=pusat+depan*1.9f;
+            int sudut=i*90;
+            Balok(tepi+Vector3.up*1.72f,new(3.81f,3.46f,.12f),sudut,klinik?"ceiling_interior":"red_plaster_weathered");
+            Balok(tepi+Vector3.up*.65f,new(3.81f,1.3f,.16f),sudut,klinik?"square_tiled_wall":Kayu);
+            Balok(tepi+Vector3.up*1.29f,new(3.81f,.075f,.21f),sudut,"Baja");
+            if(klinik && pola%4==0)
+            {
+                for(int k=0;k<2;k++)
+                    Balok(tepi-depan*.16f+Vector3.up*(2.91f+k*.14f),new(3.8f,.085f,.12f),sudut,"Baja");
+            }
+            if(ada) continue;
+            ada=true;
+            var tempat=tepi-depan*.65f;
+            if(isi=='H' || isi=='S' || klinik && pola%5==0 && isi=='.')
+            {
+                var meja=Model(klinik?"metal_office_desk":"wooden_crate_02",tempat,sudut+180,.96f,2.15f,1.13f);
+                tempat.y=meja.GetComponent<BoxCollider>().bounds.max.y+.02f;
+                sasaran[sel]=isi=='S'?Senapan(tempat,sudut):Model(isi=='H'?"medical_box":"industrial_microscope",tempat,sudut+180,.65f,.75f,.7f,false);
+                Lampu(tempat+Vector3.up,hangat,3,1.6f);
+            }
+            else if(isi=='.' && pola%3!=0)
+            {
+                string nama=klinik?(pola%2==0?"old_bed_frame":"wheelchair_01"):(pola%2==0?"industrial_storage_cart":"wooden_ladder");
+                Model(nama,tempat,sudut+(nama=="old_bed_frame"?90:180),2.8f,1.17f,nama=="old_bed_frame"?2.5f:1.19f);
+            }
+            if(pola%3==0)
+                Model("industrial_caged_sconce",tepi-depan*.18f+Vector3.up*2.12f,sudut+180,.52f,.5f,.35f,false);
+        }
+        if(pola%2==0 || isi!='.')
+        {
+            Model("hanging_industrial_lamp",pusat+Vector3.up*2.8f,0,.68f,.68f,.68f,false);
+            Lampu(pusat+Vector3.up*2.54f,isi=='X'?hangat:klinik?new Color(.54f,.91f,.81f):dingin,6,1.7f);
+        }
+        if(isi=='X')
+        {
+            Model("vintage_radio_transceiver",pusat+Vector3.right*1.2f+Vector3.up*.9f,270,.68f,.85f,.72f,false);
+            Model("metal_office_desk",pusat+Vector3.right*1.2f,270,.9f,2,.98f);
+        }
+    }
+
+    public Transform Senapan(Vector3 tempat,float sudut)
+    {
+        var induk=new GameObject("Senapan laras ganda").transform;
+        induk.SetParent(akar.transform);
+        void Pasang(PrimitiveType bentuk,Vector3 letak,Vector3 ukuran,string nama)
+        {
+            var bagian=GameObject.CreatePrimitive(bentuk);
+            bagian.transform.SetParent(induk,false);
+            bagian.transform.localPosition=letak;
+            bagian.transform.localScale=ukuran;
+            if(bentuk==PrimitiveType.Cylinder) bagian.transform.localRotation=Quaternion.Euler(90,0,0);
+            bagian.GetComponent<Collider>().enabled=false;
+            bagian.GetComponent<Renderer>().sharedMaterial=Bahan(nama);
+        }
+        foreach(float x in new[]{-.018f,.018f})
+            Pasang(PrimitiveType.Cylinder,new(x,0,.24f),new(.035f,.285f,.035f),"Baja");
+        Pasang(PrimitiveType.Cube,new(0,-.026f,.18f),new(.071f,.035f,.28f),Kayu);
+        Pasang(PrimitiveType.Cube,new(0,-.017f,-.055f),new(.072f,.065f,.16f),"Baja");
+        Pasang(PrimitiveType.Cube,new(0,-.043f,-.27f),new(.056f,.098f,.31f),Kayu);
+        Pasang(PrimitiveType.Cube,new(0,.02f,.48f),new(.005f,.01f,.016f),"Baja");
+        induk.SetPositionAndRotation(tempat+Vector3.up*.04f,Quaternion.Euler(0,sudut+90,90));
+        return induk;
     }
 
     Transform Kunci(Vector3 letak)

@@ -1,103 +1,179 @@
 using UnityEngine;
+using System.Collections.Generic;
 using static Denah;
 
 public partial class Permainan
 {
-    const int Kapasitas=4;
-    int peluru, cadangan, luka;
-    float isiUlang, hentak, lumpuh, kebal, tandaKena;
-    bool pistol, kotak, sekring, listrik, siaran, bidik;
+    int pilihan, obat, nyawa, penumpang, kendaraan, panel;
+    readonly int[] isi=new int[4], simpan=new int[4];
+    int peluru { get=>isi[1]; set=>isi[1]=value; }
+    int cadangan { get=>simpan[1]; set=>simpan[1]=value; }
+    float isiUlang,hentak,kebal,tandaKena;
+    bool pistol,senapan,kotak,sekring,listrik,siaran,bidik;
     Transform senjata;
+    readonly Transform[] alat=new Transform[4];
     Light kilat;
-    AudioClip letusan, isiSenjata;
-    Arwah gema, pendobrak;
+    AudioClip letusan,isiSenjata;
     string penyebab;
+    readonly List<Arwah> kawanan=new(),orang=new();
+    readonly Vector2Int garasi=new(15,1);
+    int Selamat=>orang.FindAll(o=>o.aman).Count;
 
     void Bersihkan()
     {
-        gema?.Hapus();
-        pendobrak?.Hapus();
-        gema=pendobrak=null;
-        if(senjata) {senjata.gameObject.SetActive(false);Destroy(senjata.gameObject);}
+        kawanan.Clear();
+        orang.Clear();
+        efek.Stop();
+        StopCoroutine(nameof(Ketukan));
+        foreach(var benda in alat) if(benda) {benda.gameObject.SetActive(false);Destroy(benda.gameObject);}
     }
 
     void SiapkanPerlawanan()
     {
-        pistol=kotak=sekring=listrik=siaran=bidik=false;
-        peluru=cadangan=luka=0;
-        isiUlang=hentak=lumpuh=kebal=tandaKena=0;
+        pistol=senapan=kotak=sekring=listrik=siaran=bidik=false;
+        pilihan=panel=obat=peluru=cadangan=0;
+        nyawa=100;
+        isi[2]=2;
+        simpan[2]=6;
+        isiUlang=hentak=kebal=tandaKena=0;
         penyebab="";
-        gema=new Arwah(rumah,true,ambil);
-        pendobrak=new Arwah(rumah,false,kiri);
+        kawanan.Add(rumah.penjaga);
+        void Tambah(string jenis,string nama,int x,int z,float tinggi,float laju)
+            =>kawanan.Add(new Arwah(rumah,jenis,nama,x,z,tinggi,laju));
+        Tambah("zombie","Pasien 17",0,13,1.96f,2.42f);
+        Tambah("dog","Pelacak",16,5,.94f,3.81f);
+        Tambah("doll","Boneka jaga",9,12,1.25f,3.32f);
+        Tambah("zombie","Pasien 31",11,9,2.07f,2.65f);
+        Tambah("dog","Pelacak",5,14,.91f,3.74f);
+        Tambah("hooded_figure","Penyahut",16,13,2.2f,2.85f);
+        Tambah("doll","Boneka jaga",7,7,1.16f,3.12f);
+        orang.Add(new Arwah(rumah,"nurse","Mira",15,15,1.69f,2.45f));
+        orang.Add(new Arwah(rumah,"cop","Hasan",0,11,1.82f,2.33f));
+        orang.Add(new Arwah(rumah,"nurse","Sari",14,7,1.58f,2.64f));
+        orang.Add(new Arwah(rumah,"cop","Dimas",12,13,1.76f,2.51f));
+        foreach(var o in orang)
+        {
+            o.badan.rotation=Quaternion.Euler(0,o.nama=="Sari"?0:180,0);
+            var cahaya=o.badan.gameObject.AddComponent<Light>();
+            cahaya.color=new Color(.35f,1,.69f);
+            cahaya.range=2.9f;
+            cahaya.intensity=2;
+        }
         letusan=Resources.Load<AudioClip>("Letusan");
         isiSenjata=Resources.Load<AudioClip>("Isi");
-        senjata=rumah.BuatPistol();
-        senjata.SetParent(transform,false);
-        kilat=senjata.gameObject.AddComponent<Light>();
-        kilat.range=5.5f;
-        kilat.color=new Color(1,.61f,.28f);
+        alat[1]=rumah.BuatPistol();
+        alat[2]=rumah.Senapan(Vector3.zero,0);
+        alat[3]=rumah.Model("fish_knife",Vector3.zero,0,.215f,.215f,.215f,false);
+        for(int i=1;i<=3;i++)
+        {
+            alat[i].SetParent(transform,false);
+            alat[i].gameObject.SetActive(false);
+        }
+        if(!kilat)
+        {
+            kilat=new GameObject("Nyala laras").AddComponent<Light>();
+            kilat.transform.SetParent(transform,false);
+            kilat.range=5.5f;
+            kilat.color=new Color(1,.61f,.28f);
+        }
         kilat.enabled=false;
-        senjata.gameObject.SetActive(false);
+        PilihAlat(3);
+    }
+
+    void Bicara(int indeks)
+    {
+        efek.PlayOneShot(Resources.Load<AudioClip>("Suara"+indeks));
+    }
+
+    void Tolong(int indeks)
+    {
+        var o=orang[indeks];
+        o.ikut=aktif=true;
+        Bicara(indeks);
+        Pesan(o.nama+"   "+(indeks switch {
+            0=>"“Mas, ini Mira. Aku di bangsal utara. Jangan percaya suara di telepon.”",
+            1=>"“Ayahmu menyimpan kunci di peti. Tolong, bawa aku ke garasi.”",
+            2=>"“Aku takut. Dia masih di balik pintu. Jangan tinggalin aku.”",
+            _=>"“Kau dengar itu? Cepat, kita harus pergi.”"}));
+    }
+
+    void Rawat()
+    {
+        if(obat<1 || nyawa==100){Pesan(obat<1?"Tas kosong. Cari P3K di klinik.":"Nyawamu masih penuh.");return;}
+        obat--;
+        nyawa=Mathf.Min(100,nyawa+50);
+        efek.PlayOneShot(ambil);
+        Pesan("Luka sudah dibalut.");
+    }
+
+    void PilihAlat(int nomor)
+    {
+        if(nomor==1 && !pistol || nomor==2 && !senapan || pilihan==nomor) return;
+        if(senjata) senjata.gameObject.SetActive(false);
+        pilihan=nomor;
+        senjata=alat[nomor];
+        isiUlang=hentak=0;
+        kilat.enabled=false;
+        efek.PlayOneShot(isiSenjata,.42f);
     }
 
     void AmbilPistol()
     {
         pistol=true;
-        peluru=Kapasitas;
+        peluru=4;
         cadangan+=4;
-        efek.PlayOneShot(isiSenjata,.56f);
+        PilihAlat(1);
         Pesan("Ayah menulis di gagang pistol. “Mereka cuma pingsan. Jangan tunggu mereka bangun.”");
     }
 
+    int Kapasitas=>pilihan==1?4:2;
     void IsiUlang()
     {
-        if(!pistol || isiUlang>0 || peluru==Kapasitas || cadangan==0 || hentak>.1f) return;
+        if(pilihan==3 || isiUlang>0 || isi[pilihan]==Kapasitas || simpan[pilihan]==0 || hentak>.1f) return;
         isiUlang=1.53f;
         efek.PlayOneShot(isiSenjata,.7f);
     }
 
-    // Uji irisan sinar kamera dengan tubuh. Jarak dibatasi oleh penghalang terdekat.
     void Tembak()
     {
-        if(!pistol || isiUlang>0 || hentak>0 || sembunyi || tahap!=Tahap.Main) return;
-        if(peluru==0)
+        if(isiUlang>0 || hentak>0 || sembunyi || tahap!=Tahap.Main) return;
+        bool tusuk=pilihan==3;
+        if(!tusuk && isi[pilihan]==0)
         {
             efek.PlayOneShot(ambil,.43f);
-            Pesan(cadangan>0?"Tekan R untuk mengisi pistol.":"Peluru habis. Cari perlindungan.");
+            Pesan(simpan[pilihan]>0?"Tekan R untuk mengisi senjata.":"Tekan 3 untuk mengambil pisau.");
             return;
         }
-        peluru--;
-        hentak=.36f;
-        efek.PlayOneShot(letusan,.78f);
-        var sinar=new Ray(transform.position,transform.forward);
-        float batas=Physics.Raycast(sinar,out var tabrak,24)?tabrak.distance:24;
-        Transform sasaran=null;
-        void Periksa(Transform calon,float tinggi,float lebar)
-        {
-            var kotakTubuh=new Bounds(calon.position+Vector3.up*1.11f,new Vector3(lebar,tinggi,lebar));
-            if(kotakTubuh.IntersectRay(sinar,out float jarak) && jarak<batas)
-            {
-                batas=jarak;
-                sasaran=calon;
-            }
-        }
-        if(lumpuh<=0) Periksa(rumah.penunggu,2.12f,.97f);
-        if(gema.Bangun) Periksa(gema.badan,1.73f,1.02f);
-        if(pendobrak.Bangun) Periksa(pendobrak.badan,2.12f,1.1f);
+        if(!tusuk) isi[pilihan]--;
+        hentak=pilihan==2?.78f:.36f;
+        efek.PlayOneShot(tusuk?besi:letusan,tusuk?.44f:.86f);
         aktif=true;
-        Pancing(Sel(transform.position),8);
-        if(!sasaran) return;
-        tandaKena=.21f;
-        if(sasaran==rumah.penunggu)
+        if(!tusuk) Pancing(Sel(transform.position),8);
+        // Setiap butir berhenti di tubuh atau tembok pertama.
+        for(int i=0;i<(pilihan==2?11:1);i++)
         {
-            lumpuh=7;
-            rumah.Animasi("Hit");
-            geram.Stop();
+            var arahPeluru=Quaternion.Euler(i==0?0:Mathf.Sin(i*2.4f)*5,i==0?0:Mathf.Cos(i*2.4f)*10,0)*Vector3.forward;
+            var sinar=new Ray(transform.position,transform.TransformDirection(arahPeluru));
+            float batas=tusuk?1.83f:pilihan==2?10:24;
+            if(Physics.Raycast(sinar,out var tabrak,batas)) batas=tabrak.distance;
+            Arwah sasaran=null;
+            foreach(var m in kawanan)
+            {
+                if(m.lumpuh>0) continue;
+                var kotakTubuh=new Bounds(m.badan.position+Vector3.up*m.tinggi*.5f,new Vector3(.86f,m.tinggi,.86f));
+                if(kotakTubuh.IntersectRay(sinar,out float jarak) && jarak<batas)
+                {
+                    batas=jarak;
+                    sasaran=m;
+                }
+            }
+            if(sasaran==null) continue;
+            tandaKena=.21f;
+            sasaran.Jatuh(tusuk?2.4f:pilihan==2?12:7);
         }
-        else if(sasaran==gema.badan) gema.Lumpuh();
-        else pendobrak.Lumpuh();
     }
 
+    float SisaHentak=>hentak/(pilihan==2?.78f:.36f);
     void AturSenjata(float detik)
     {
         kebal-=detik;
@@ -108,67 +184,29 @@ public partial class Permainan
             isiUlang-=detik;
             if(isiUlang<=0)
             {
-                int jumlah=Mathf.Min(Kapasitas-peluru,cadangan);
-                peluru+=jumlah;
-                cadangan-=jumlah;
+                int jumlah=Mathf.Min(Kapasitas-isi[pilihan],simpan[pilihan]);
+                isi[pilihan]+=jumlah;
+                simpan[pilihan]-=jumlah;
             }
         }
-        senjata.gameObject.SetActive(pistol && !sembunyi && tahap==Tahap.Main);
-        if(!pistol) return;
-        kilat.enabled=hentak>.28f && isiUlang<=0;
+        senjata.gameObject.SetActive(!sembunyi && tahap==Tahap.Main);
+        kilat.enabled=pilihan!=3 && SisaHentak>.8f;
         kilat.intensity=5;
         float turun=isiUlang>0?Mathf.Sin(isiUlang/1.53f*Mathf.PI):0;
-        float mundur=Mathf.Pow(hentak/.36f,4);
+        float mundur=Mathf.Pow(SisaHentak,4);
         float goyang=.004f*Mathf.Sin(waktu*2)+.006f*Mathf.Sin(jarakLangkah*4);
-        bool angkat=bidik && !sembunyi && isiUlang<=0;
+        bool angkat=bidik && !sembunyi && isiUlang<=0 && pilihan!=3;
         mata.fieldOfView=Mathf.MoveTowards(mata.fieldOfView,angkat?53:68,detik*110);
         var posisi=angkat?new Vector3(0,-.062f,.325f):new Vector3(.158f,-.129f,.32f);
         posisi.y+=goyang-turun*.14f;
         posisi.z-=mundur*.046f;
         senjata.localPosition=posisi;
         senjata.localRotation=Quaternion.Euler(-mundur*14+turun*25,angkat?0:-7,-turun*34);
-    }
-
-    void Ancaman(float detik)
-    {
-        if(lumpuh>0)
+        if(pilihan==3)
         {
-            lumpuh-=detik;
-            bahaya=0;
-            float jatuh=Mathf.SmoothStep(0,1,Mathf.Min(7-lumpuh,lumpuh)*2);
-            var posisi=rumah.penunggu.position;
-            posisi.y=.31f*jatuh;
-            rumah.penunggu.position=posisi;
-            rumah.penunggu.rotation=Quaternion.Euler(-86*jatuh,rumah.penunggu.eulerAngles.y,0);
-            if(lumpuh<=0)
-            {
-                rumah.Animasi("Idle");
-                titikBerikut=rumah.penunggu.position;
-                efek.PlayOneShot(besi,.42f);
-            }
+            senjata.localPosition+=new Vector3(.056f,-.048f,.048f)+new Vector3(-.14f,.08f,.18f)*Mathf.Sin(SisaHentak*Mathf.PI);
+            senjata.localRotation=Quaternion.Euler(0,-28,45-65*SisaHentak);
         }
-        else Kejar(detik);
-        if(tahap!=Tahap.Main) return;
-        void Dekat(Arwah makhluk)
-        {
-            bool serang=makhluk.Bergerak(detik,transform.position,senter.enabled,sembunyi);
-            if(makhluk.Bangun && !sembunyi) bahaya=Mathf.Max(bahaya,Mathf.Clamp01(1-Jarak(transform.position,makhluk.badan.position)/7));
-            if(!serang || kebal>0 || tahap!=Tahap.Main) return;
-            efek.PlayOneShot(pecah,.58f);
-            luka++;
-            kebal=2.1f;
-            tenaga=Mathf.Max(.38f,tenaga);
-            if(luka>=2)
-            {
-                penyebab=makhluk.nama;
-                transform.LookAt(makhluk.badan.position+Vector3.up*1.43f);
-                jedaSerang=.86f;
-                Ubah(Tahap.Serang);
-            }
-            else Pesan(makhluk.nama+" melukaiku. Satu serangan lagi dan aku tak akan sampai ke pintu.");
-        }
-        Dekat(gema);
-        Dekat(pendobrak);
-        if(kebal>0) bahaya=Mathf.Max(bahaya,kebal*.46f);
+        kilat.transform.localPosition=posisi+Vector3.forward*(pilihan==1?.13f:.54f);
     }
 }

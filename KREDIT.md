@@ -9,7 +9,7 @@ Proyek Hairift. Identitas visual, tata ruang, aturan permainan dan cerita disusu
 - Kiri dan Kanan adalah default_wood_footstep.1 dan .2 oleh Mito551, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 - Ambil adalah default_dig_metal oleh [yadronoff](https://freesound.org/people/yadronoff/sounds/320397/), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 - Pecah adalah default_break_glass.1 oleh [cmusounddesign](https://freesound.org/people/cmusounddesign/sounds/71947/), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
-- Besi adalah default_metal_footstep.1 oleh [mypantsfelldown](https://freesound.org/people/mypantsfelldown/sounds/398937/), CC0. Efek Penyahut diputar dengan nada lebih rendah.
+- Besi adalah default_metal_footstep.1 oleh [mypantsfelldown](https://freesound.org/people/mypantsfelldown/sounds/398937/), CC0.
 
 - Letusan.ogg dan Isi.wav berasal dari [koleksi efek suara Godot TPS](https://github.com/solodeveloping/godot4-third-person-shooter/blob/main/CREDITS.md). Suara tembakan oleh rubberduck, pengisian oleh MaximBomba. Keduanya berlisensi CC0.
 
@@ -17,13 +17,11 @@ Proyek Hairift. Identitas visual, tata ruang, aturan permainan dan cerita disusu
 
 [Cormorant Garamond](Judul.txt) dan [Karla](Teks.txt) dari Google Fonts. Keduanya memakai SIL Open Font License 1.1. Versi statis berbobot 500 dihasilkan dari font variabel.
 
-## Penyahut
+## Karakter dan ilustrasi
 
-[Scissorman karya Goth Scarecrow](https://goth-scarecrow.itch.io/scissorman), CC0. Model FBX dan tekstur asli dimuat sebagai Pemburu dan Kulit. Permainan memilih animasi diam, berjalan, berlari dan menyerang. Ukuran, orientasi dan pencahayaan diatur di Unity. Kunci gudang, lilitan kawat dan struktur rumah dirakit di dalam proyek.
+[PSX Horror NPCs & Monsters, sampel gratis Lowbit Lab](https://lowbitlab.itch.io/free-psx-horror-npcs-sampler), CC0 1.0. Enam model beserta tekstur dan gerak asli. Dua model manusia dipakai ulang untuk empat penyintas. Senapan, ikon antarmuka, kawat, kunci dan struktur bangunan dirakit untuk proyek ini.
 
-## Gema dan Pendobrak
-
-[LOWHO Horror Character Pack oleh Standout 7](https://standout7.itch.io/horror-character-pack), paket gratis CC0. Ghost dan Zombie memakai tekstur bersama. Gerak tulang, terjangan dan pingsan dikendalikan lewat kode proyek.
+Ilustrasi prolog, garasi dan epilog dibuat dengan OpenAI ImageGen. Raung dan Gertak dibuat dengan OpenAI Sound. Dialog sintetis memakai suara Indonesia Gadis dan Ardi dari Microsoft melalui edge-tts. Semua rekaman diputar dari berkas lokal.
 
 ## Model dan tekstur
 
@@ -62,3 +60,15 @@ Proyek Hairift. Identitas visual, tata ruang, aturan permainan dan cerita disusu
 - [power_box_01](https://polyhaven.com/a/power_box_01) oleh Rico Cilliers, Yann Kervran
 - [vintage_radio_transceiver](https://polyhaven.com/a/vintage_radio_transceiver) oleh Mateusz Sadek
 - [metal_toolbox](https://polyhaven.com/a/metal_toolbox) oleh Mateusz Sadek
+- [medical_box](https://polyhaven.com/a/medical_box) oleh Ulan Cabanilla
+- [old_bed_frame](https://polyhaven.com/a/old_bed_frame) oleh Luca B
+- [industrial_microscope](https://polyhaven.com/a/industrial_microscope) oleh Lukas Walzer
+- [industrial_storage_cart](https://polyhaven.com/a/industrial_storage_cart) oleh Jule Bielitz
+- [industrial_caged_sconce](https://polyhaven.com/a/industrial_caged_sconce) oleh Ulan Cabanilla
+- [fish_knife](https://polyhaven.com/a/fish_knife) oleh Mateusz Sadek
+- [hanging_industrial_lamp](https://polyhaven.com/a/hanging_industrial_lamp) oleh Kuutti Siitonen
+- [wooden_ladder](https://polyhaven.com/a/wooden_ladder) oleh Miroslav Turura
+- [metal_office_desk](https://polyhaven.com/a/metal_office_desk) oleh Ulan Cabanilla
+- [worn_tile_floor](https://polyhaven.com/a/worn_tile_floor) oleh Dimitrios Savva
+- [square_tiled_wall](https://polyhaven.com/a/square_tiled_wall) oleh Charlotte Baglioni
+- [concrete_floor_damaged_01](https://polyhaven.com/a/concrete_floor_damaged_01) oleh Rob Tuytel

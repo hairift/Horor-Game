@@ -7,8 +7,10 @@ Gunakan Unity Editor 6000.7.1f1 dengan dukungan Windows x64 Mono. Buka direktori
 | Berkas | Tanggung jawab |
 | --- | --- |
 | Assets/Permainan.cs | Kendali Arif, aturan interaksi, inventaris, pemburu dan suara |
-| Assets/Arwah.cs | Gerak tulang, pengejaran, pingsan, terjangan dan serangan musuh tambahan |
-| Assets/Perlawanan.cs | Pistol, peluru, bidikan, luka, pemeriksaan garis tembak dan pemulihan musuh |
+| Assets/Arwah.cs | Pemuatan model, gerak, suara dan pingsan |
+| Assets/Perlawanan.cs | Tas, senjata, garis tembak, obat dan dialog |
+| Assets/Penyelamatan.cs | Sasaran musuh, pengawalan, serangan dan keberangkatan |
+| Assets/Antarmuka.cs | Peta, tas, komik, pilihan kendaraan dan indikator |
 | Assets/Denah.cs | Sel, koneksi dan pencarian jalur melebar |
 | Assets/Rumah.cs | Dinding, furnitur, benda, animasi dan cahaya |
 | Assets/Tampilan.cs | Menu, catatan, interaksi dan gembok |

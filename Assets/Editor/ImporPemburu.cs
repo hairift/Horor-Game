@@ -5,7 +5,7 @@ public sealed class ImporPemburu : AssetPostprocessor
 {
     void OnPreprocessModel()
     {
-        if(assetPath!="Assets/Resources/Pemburu.fbx") return;
+        if(!System.IO.File.Exists(System.IO.Path.ChangeExtension(assetPath,null)+"_atlas.png")) return;
         var pengimpor=(ModelImporter)assetImporter;
         pengimpor.animationType=ModelImporterAnimationType.Legacy;
         pengimpor.importAnimation=true;
