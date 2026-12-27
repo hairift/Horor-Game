@@ -24,6 +24,22 @@ public sealed class Arwah
         suara.Stop();
     }
     public Vector2Int tujuan;
+    Vector2Int[] lintasan;
+    int pos;
+    public void Jalur(params Vector2Int[] titik)
+    {
+        lintasan=titik;
+        tujuan=lintasan[0];
+    }
+
+    public void Patroli(Denah denah,float detik)
+    {
+        // Kembali ke pos berikutnya setelah terganggu suara atau kehilangan target.
+        if(Vector3.Distance(badan.position,Pusat(lintasan[pos]))<.12f)
+            pos=(pos+1)%lintasan.Length;
+        tujuan=lintasan[pos];
+        Jalan(denah,Pusat(tujuan),detik*Mathf.Clamp(cepat*.48f,1.1f,1.72f));
+    }
     Vector3 langkah;
     string sekarang;
     float pulih, putaran;
@@ -74,7 +90,6 @@ public sealed class Arwah
             else batas.Encapsulate(kulit.bounds);
         }
         sosok.transform.position-=batas.center-Vector3.up*batas.extents.y;
-        Debug.Log("UKUR "+jenis+" "+batas.center.ToString("F4")+" "+batas.size.ToString("F4"));
         badan.localScale=Vector3.one*(tinggi/batas.size.y);
         suara=badan.gameObject.AddComponent<AudioSource>();
         suara.spatialBlend=1;

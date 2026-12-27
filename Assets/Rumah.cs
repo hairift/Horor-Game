@@ -21,11 +21,12 @@ public sealed class Rumah
 
     static readonly Color hangat = new(1,.54f,.23f);
     static readonly Color dingin = new(.35f,.68f,.88f);
-    public Rumah()
+    public Rumah(bool menu=false)
     {
         denah=new Denah();
         keluar=Pusat(denah.Pintu)+Vector3.back*1.65f;
-        foreach(var sel in denah.Ruang) BangunRuang(sel);
+        foreach(var sel in denah.Ruang)
+            if(!menu || sel.x<7 && sel.y<3) BangunRuang(sel);
         Model("large_castle_door",keluar,180,3.13f,2.75f,.44f,false);
         Lampu(keluar+new Vector3(0,2.4f,.82f),new Color(1,.035f,.012f),3.6f,4);
         kawat=new GameObject("Kawat");
@@ -163,7 +164,7 @@ public sealed class Rumah
     {
         Vector3 pusat=Pusat(sel);
         char isi=denah.Isi(sel);
-        Balok(pusat-Vector3.up*.1f,new(Ukuran,.2f,Ukuran),0,sel.x>=17?"herringbone_parquet":sel.x>=10 && sel.y>2?"worn_tile_floor":sel.y>=6 || sel.x>=10?"concrete_floor_damaged_01":"herringbone_parquet",true);
+        Balok(pusat-Vector3.up*.1f,new(Ukuran,.2f,Ukuran),0,sel.y>=16 && sel.x<12 || sel.x>=17?"herringbone_parquet":sel.x>=10 && sel.y>2?"worn_tile_floor":sel.y>=6 || sel.x>=10?"concrete_floor_damaged_01":"herringbone_parquet",true);
         Balok(pusat+Vector3.up*3.55f,new(Ukuran,.2f,Ukuran),0,"ceiling_interior",true);
         if(sel.x>=10 || sel.y>=9 || sel.y>=7 && sel.x>=7)
         {
@@ -265,7 +266,8 @@ public sealed class Rumah
 
     void Sayap(Vector2Int sel,Vector3 pusat,char isi)
     {
-        bool timur=sel.x>=17;
+        bool utara=sel.y>=16;
+        bool timur=utara?sel.x<12 || sel.x>=25:sel.x>=17;
         bool klinik=sel.x>=9 && sel.y>=3 && !timur;
         if(isi=='E')
         {
@@ -287,7 +289,7 @@ public sealed class Rumah
             var sisi=Vector3.Cross(Vector3.up,depan);
             var tepi=pusat+depan*1.9f;
             int sudut=i*90;
-            Balok(tepi+Vector3.up*1.72f,new(3.81f,3.46f,.12f),sudut,timur?(sel.y<7?"decrepit_wallpaper":"blue_plaster_weathered"):klinik?"ceiling_interior":"red_plaster_weathered");
+            Balok(tepi+Vector3.up*1.72f,new(3.81f,3.46f,.12f),sudut,timur?(sel.y<7 || utara && sel.x<12?"decrepit_wallpaper":"blue_plaster_weathered"):klinik?"ceiling_interior":"red_plaster_weathered");
             Balok(tepi+Vector3.up*.65f,new(3.81f,1.3f,.16f),sudut,klinik?"square_tiled_wall":Kayu);
             Balok(tepi+Vector3.up*1.29f,new(3.81f,.075f,.21f),sudut,"Baja");
             if(klinik && pola%4==0)
@@ -336,7 +338,7 @@ public sealed class Rumah
         {
             if(timur) Model("Chandelier_01",pusat+Vector3.up*2.49f,0,.91f,1.25f,1.25f,false);
             else Model("hanging_industrial_lamp",pusat+Vector3.up*2.8f,0,.68f,.68f,.68f,false);
-            Lampu(pusat+Vector3.up*2.54f,timur && sel.y<10 || isi=='X'?hangat:klinik?new Color(.54f,.91f,.81f):dingin,6,1.7f);
+            Lampu(pusat+Vector3.up*2.54f,timur && (sel.y<10 || utara && sel.x<12) || isi=='X'?hangat:klinik?new Color(.54f,.91f,.81f):dingin,6,1.7f);
         }
         if(isi=='X')
         {

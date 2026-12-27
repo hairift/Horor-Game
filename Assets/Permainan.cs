@@ -4,7 +4,7 @@ using static Denah;
 
 public partial class Permainan : MonoBehaviour
 {
-    enum Tahap { Prolog, Tas, Peta, Garasi, Menu, Main, Jeda, Kalah, Sandi, Catatan, Arsip, Radio, Serang, Tamat, Atur, Kredit }
+    enum Tahap { Kesulitan, Prolog, Tas, Peta, Garasi, Menu, Main, Jeda, Kalah, Sandi, Catatan, Arsip, Radio, Serang, Tamat, Atur, Kredit }
     bool tertipu, kartu, katup;
     AudioSource suasana;
     float amanAwal;
@@ -20,11 +20,10 @@ public partial class Permainan : MonoBehaviour
     AudioClip kiri, kanan, ambil, pecah, besi;
     Font judul, teks;
     Material film;
-    int langkah, patroli, lempar;
+    int langkah, lempar;
     bool kunci, pintuGudang, tang, buku, rekaman, kuningan, putus, sembunyi, telepon;
     float sisaPesan, jedaSerang, jedaLempar;
     string pesan, kode;
-    readonly Vector2Int[] lintasan={new(6,3),new(4,1),new(0,1),new(0,5),new(6,5)};
     float arah, tunduk, tenaga, waktu, jarakLangkah, bahaya, peka, terang, volume;
     bool aktif, uji;
     Vector2Int sasaran;
@@ -113,7 +112,7 @@ public partial class Permainan : MonoBehaviour
         mata.fieldOfView=68;
         tubuh.enabled=false;
         rumah?.Hapus();
-        rumah=new Rumah();
+        rumah=new Rumah(true);
         var dasar=Pusat(rumah.denah.Pintu);
         rumah.penunggu.position=dasar+new Vector3(.54f,0,.67f);
         rumah.penunggu.rotation=Quaternion.Euler(0,204,0);
@@ -136,7 +135,8 @@ public partial class Permainan : MonoBehaviour
         SiapkanPerlawanan();
         tertipu=kartu=katup=false;
         pilihanPeta=null;
-        amanAwal=22;
+        amanAwal=tingkat==Tingkat.Mudah?35:tingkat==Tingkat.Sulit?12:22;
+        ikuti=null;
         kecurigaan=0;
         peringatan="";
         halaman=0;
@@ -147,7 +147,6 @@ public partial class Permainan : MonoBehaviour
         waktu=arah=tunduk=bahaya=jarakLangkah=jedaLempar=0;
         kunci=pintuGudang=tang=buku=rekaman=kuningan=putus=sembunyi=telepon=aktif=false;
         lempar=3;
-        patroli=0;
         senter.enabled=true;
         petunjuk="";
         Ubah(Tahap.Prolog);
@@ -193,7 +192,8 @@ public partial class Permainan : MonoBehaviour
         }
         if(!uji && (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.Tab) && tahap==Tahap.Catatan))
         {
-            if(tahap==Tahap.Arsip) Ubah(Tahap.Catatan);
+            if(tahap==Tahap.Kesulitan) Ubah(Tahap.Menu);
+            else if(tahap==Tahap.Arsip) Ubah(Tahap.Catatan);
             else if(tahap==Tahap.Sandi || tahap==Tahap.Catatan || tahap==Tahap.Radio) Ubah(Tahap.Main);
             else if(tahap==Tahap.Main) Ubah(Tahap.Jeda);
             else if(tahap==Tahap.Jeda) Ubah(Tahap.Main);
@@ -259,6 +259,7 @@ public partial class Permainan : MonoBehaviour
 
     string Tugas()
     {
+        if(telepon && !pistol && !kunci) return "Ambil pistol di lemari paling barat.";
         if(!kunci) return telepon?"Cari kunci di kamar Ibu di barat.":"Periksa telepon di depan serambi.";
         if(!buku && !kuningan) return "Cari petunjuk peti di ruang baca sebelah timur.";
         if(!pintuGudang) return "Buka gudang di utara rumah.";
@@ -321,7 +322,9 @@ public partial class Permainan : MonoBehaviour
         }
         AturSenjata(detik);
         if(sel.x>=10) aktif=true;
-        if(aktif && tahap==Tahap.Main) Ancaman(detik);
+        if(tahap==Tahap.Main) Ancaman(detik);
+        if(pilihanPeta==sel) pilihanPeta=null;
+        if(ikuti!=null && (ikuti.aman || ikuti.nyawa==0)) ikuti=null;
         TempatkanCahaya();
     }
 
@@ -363,6 +366,7 @@ public partial class Permainan : MonoBehaviour
                 if(!katup){Pesan("Buka pengunci di panel isolasi.");break;}
                 Tolong(orang.FindIndex(o=>o.asal==sel));
                 break;
+            case '1':case '2':case '3':case '4':
             case 'N':case 'J':case 'I':case 'U':
                 Tolong(orang.FindIndex(o=>o.asal==sel));
                 break;

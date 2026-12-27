@@ -63,20 +63,20 @@ public partial class Permainan
         string[] narasi=awal?new[]{
             "Tujuh tahun setelah Mira hilang, telepon pos ambulans berdering.",
             "Rumah kami ternyata pintu masuk ke klinik Ayah.",
-            "Enam orang masih bernapas di dalam. Aku tak punya waktu menunggu bantuan."
+            "Sepuluh orang masih bernapas di dalam. Aku tak punya waktu menunggu bantuan."
         }:new[]{
             "Saat fajar, aku meninggalkan klinik dengan "+(kendaraan==0?"motor.":kendaraan==1?"mobil.":"helikopter."),
             siaran?"Pos tujuh belas menyiarkan rekaman Mira. Keluarga pasien akhirnya tahu.":"Petugas menutup jalan ke klinik. Berkas percobaan Ayah tak pernah sampai ke pos.",
-            penumpang==6?"Mira mengetuk kaca sekali. Kali ini aku bisa memeluk adikku.":"Aku membacakan nama yang belum kembali. Petugas mencatatnya satu per satu."
+            penumpang==orang.Count?"Mira mengetuk kaca sekali. Kali ini aku bisa memeluk adikku.":"Aku membacakan nama yang belum kembali. Petugas mencatatnya satu per satu."
         };
         string[] rincian=awal?new[]{
             "“Mas Arif, jemput kami. Kalau ada yang menjawab tiga ketukanmu, itu bukan aku.”",
             "Percobaan genetik mengubah para pasien. Sesuatu di lorong meniru suara mereka.",
             "Cari pistol di lemari barat. Kawal mereka sampai ke garasi. Jangan biarkan mereka lari sendirian."
         }:new[]{
-            "Selamat   "+penumpang+" dari 6       Gugur   "+orang.FindAll(o=>o.nyawa==0).Count+"       Tertinggal   "+(6-penumpang-orang.FindAll(o=>o.nyawa==0).Count),
+            "Selamat   "+penumpang+" dari 10       Gugur   "+orang.FindAll(o=>o.nyawa==0).Count+"       Tertinggal   "+(orang.Count-penumpang-orang.FindAll(o=>o.nyawa==0).Count),
             siaran?"Tim penyelidik menyita arsip klinik sebelum sempat dibakar.":"Di laporan terakhir, mereka menyebutnya kebakaran biasa.",
-            penumpang==6?"Untuk pertama kalinya dalam tujuh tahun, telepon itu diam.":"Dari rumah kosong itu, telepon pos kembali berdering."
+            penumpang==orang.Count?"Untuk pertama kalinya dalam tujuh tahun, telepon itu diam.":"Dari rumah kosong itu, telepon pos kembali berdering."
         };
         Ucapan(524,narasi[panel],28);
         Ucapan(577,rincian[panel],20);
@@ -108,6 +108,7 @@ public partial class Permainan
 
     char TujuanPeta()
     {
+        if(telepon && !pistol && !kunci) return 'L';
         if(!kunci) return telepon?'K':'F';
         if(!buku && !kuningan) return 'B';
         if(!pintuGudang) return 'G';
@@ -131,70 +132,77 @@ public partial class Permainan
         float kiri=(lebar-1010)/2;
         var denah=rumah.denah;
         var asal=Sel(transform.position);
-        var tujuan=TujuanPeta();
-        var akhir=pilihanPeta??denah.Ruang.Find(s=>denah.Isi(s)==tujuan);
-        var tinta=new Color(.09f,.14f,.14f);
+        HitungRute();
+        var akhir=jalur[^1];
+        var tinta=new Color(.08f,.13f,.14f);
         var hijau=new Color(.49f,.95f,.73f);
         var kuning=new Color(1,.83f,.43f);
-        const int langkah=21;
+        const int langkah=17;
         float X(int x)=>kiri+langkah*x;
-        float Y(int y)=>164+(denah.Tinggi-y-1)*langkah;
-        Tulis(kiri,40,44,"Denah evakuasi",gading,true);
-        Tulis(kiri,112,20,Tugas(),Color.white);
-        string wilayah=DiGudang(asal)?"Gudang":asal.x>=17?"Sayap timur":asal.x>=13 && asal.y<3?"Garasi":asal.x>=10?"Klinik":"Rumah lama";
-        Tulis(kiri+425,59,19,"Posisi    "+wilayah,gading);
+        float Y(int y)=>128+(denah.Tinggi-y-1)*langkah;
+        Tulis(kiri,23,38,"Denah evakuasi",gading,true);
+        Tulis(kiri+324,37,18,Wilayah(asal)+"     Menghadap "+ArahMata(),gading);
+        Tulis(kiri,68,17,Tugas(),Color.white);
         foreach(var sel in denah.Ruang)
         {
             float x=X(sel.x),y=Y(sel.y);
-            var warna=DiGudang(sel)?new Color(.67f,.53f,.47f):sel.x>=17?new Color(.59f,.64f,.53f):sel.x>=10?new Color(.43f,.68f,.7f):new Color(.78f,.74f,.64f);
-            Garis(x,y,denah.Terbuka(sel+Vector2Int.right)?21:18,denah.Terbuka(sel+Vector2Int.down)?21:18,warna);
-            if(Event.current.type==EventType.MouseDown && new Rect(x,y,21,21).Contains(Event.current.mousePosition))
+            var warna=sel.y>=16?new Color(.63f,.58f,.69f):DiGudang(sel)?new Color(.67f,.53f,.47f):sel.x>=17?new Color(.59f,.64f,.53f):sel.x>=10?new Color(.43f,.68f,.7f):new Color(.78f,.74f,.64f);
+            Garis(x,y,denah.Terbuka(sel+Vector2Int.right)?17:15,denah.Terbuka(sel+Vector2Int.down)?17:15,warna);
+            if(Event.current.type==EventType.MouseDown && new Rect(x,y,17,17).Contains(Event.current.mousePosition))
             {
-                pilihanPeta=sel;
+                Tandai(sel,Event.current.button==1);
                 Event.current.Use();
             }
         }
-        var titik=asal;
-        bool terkunci=false;
-        for(int i=0;i<denah.Ruang.Count && titik!=akhir;i++)
+        for(int i=1;i<jalur.Count;i++)
         {
-            var arah=denah.Berikut(titik,akhir);
-            if(!pintuGudang && arah==new Vector2Int(3,6) || !katup && "YQ".Contains(denah.Isi(arah).ToString()))
-            {terkunci=true;break;}
-            float x=X(titik.x)+7,y=Y(titik.y)+7;
-            Garis(Mathf.Min(x,X(arah.x)+7),Mathf.Min(y,Y(arah.y)+7),4+21*Mathf.Abs(arah.x-titik.x),4+21*Mathf.Abs(arah.y-titik.y),kuning);
-            titik=arah;
+            var a=jalur[i-1];
+            var b=jalur[i];
+            Garis(Mathf.Min(X(a.x),X(b.x))+6,Mathf.Min(Y(a.y),Y(b.y))+6,
+                4+langkah*Mathf.Abs(b.x-a.x),4+langkah*Mathf.Abs(b.y-a.y),kuning);
         }
         foreach(var sel in denah.Ruang)
         {
             char isi=denah.Isi(sel);
             string tanda=isi switch {
-                'N' or 'J' or 'I' or 'U' or 'Y' or 'Q'=>orang.Exists(o=>o.asal==sel && !o.ikut)?"?":"",
+                '1' or '2' or '3' or '4' or 'N' or 'J' or 'I' or 'U' or 'Y' or 'Q'=>orang.Exists(o=>o.asal==sel && !o.ikut)?"?":"",
                 'H'=>rumah.sasaran[sel].gameObject.activeSelf?"+":"",
                 'X'=>"X",'L' when !pistol=>"1",'S' when !senapan=>"2",_=>""};
             float x=X(sel.x),y=Y(sel.y);
-            if(sel==akhir) {Garis(x-1,y-1,21,21,kuning);tanda="!";}
-            if(tanda!="") Tulis(x+5,y-2,15,tanda,tinta);
+            if(sel==akhir) tanda="";
+            if(tanda!="") Tulis(x+4,y-2,14,tanda,tinta);
         }
         foreach(var o in orang) if(o.ikut && !o.aman && o.nyawa>0)
             Garis(X(Sel(o.badan.position).x)+4,Y(Sel(o.badan.position).y)+4,11,11,hijau);
-        float px=X(asal.x)+9,py=Y(asal.y)+9;
-        Garis(px-7,py-7,14,14,new Color(.77f,.05f,.05f));
-        Garis(px-3+Mathf.Sin(this.arah*Mathf.Deg2Rad)*11,py-3-Mathf.Cos(this.arah*Mathf.Deg2Rad)*11,6,6,Color.white);
-        float kanan=kiri+772;
-        Tulis(kanan,149,25,"Penyintas",gading,true);
+        if(akhir!=asal) Ikon("PinLokasi",X(akhir.x)-4,Y(akhir.y)-16,24,Color.white);
+        PenandaArif(kiri+8+transform.position.x*langkah/Ukuran,
+            Y(0)+8-transform.position.z*langkah/Ukuran,24);
+        float kanan=kiri+656;
+        Tulis(kanan,100,25,"Penyintas",gading,true);
         for(int i=0;i<orang.Count;i++)
         {
             var o=orang[i];
-            Tulis(kanan,203+i*44,17,o.nama,gading);
-            Tulis(kanan+80,203+i*44,16,o.aman?"Di garasi":o.nyawa==0?"Gugur":o.ikut?"Dikawal   "+o.nyawa:"Cari di peta",o.ikut?hijau:redup);
-            if(GUI.Button(new Rect(kanan,200+i*44,201,35),GUIContent.none,GUIStyle.none))
-                pilihanPeta=o.aman?garasi:Sel(o.badan.position);
+            float y=151+i*35;
+            var bidang=new Rect(kanan-8,y-4,297,33);
+            if(ikuti==o || bidang.Contains(Event.current.mousePosition))
+                Garis(bidang.x,bidang.y,297,32,new Color(1,1,1,.12f));
+            Tulis(kanan,y,16,o.nama,gading);
+            Tulis(kanan+104,y,16,o.aman?"Di garasi":o.nyawa==0?"Gugur":o.ikut?"Dikawal   "+o.nyawa:"Cari di peta",o.ikut?hijau:redup);
+            if(o.nyawa>0 && GUI.Button(bidang,GUIContent.none,GUIStyle.none))
+            {
+                ikuti=o.aman?null:o;
+                pilihanPeta=o.aman?garasi:null;
+            }
         }
-        Tulis(kiri,519,18,"Merah   Arif         !   Tujuan         ?   Penyintas         +   Obat         X   Garasi         1   Pistol         2   Senapan",gading);
-        Tulis(kiri,561,18,terkunci?"Rute terhalang pintu terkunci. Selesaikan misi pembuka.":"Klik nama atau lorong untuk melihat rute. Ikuti garis kuning dari titik merah.",kuning);
-        if(GUI.Button(new Rect(kiri+740,613,245,46),GUIContent.none,GUIStyle.none)) pilihanPeta=null;
-        Tulis(kiri+740,619,20,"Tampilkan rute misi",gading);
+        Tulis(kanan,510,18,(Manual?"Pilihan    ":"Misi    ")+namaTujuan,kuning);
+        Tulis(kiri,591,16,"Merah   Arif       ?   Penyintas       +   Obat       X   Garasi       1   Pistol       2   Senapan",gading);
+        Tulis(kiri,616,16,terhalang?"Rute berhenti di pintu terkunci. Ikuti misi pembuka.":"Klik nama atau lorong untuk menandai tujuan. Klik kanan di jalur untuk menghapus tanda.",kuning);
+        if(GUI.Button(new Rect(kanan,544,260,46),GUIContent.none,GUIStyle.none))
+        {
+            pilihanPeta=null;
+            ikuti=null;
+        }
+        Tulis(kanan,551,20,"Tampilkan rute misi",gading);
     }
 
     void Evakuasi()
@@ -211,7 +219,7 @@ public partial class Permainan
             bool bisa=Siap && (i<2 || siaran);
             if(!bisa || !kotak.Contains(Event.current.mousePosition)) Garis(kiri,117,330,388,new Color(0,0,0,bisa?.24f:.65f));
             Tulis(kiri+25,515,26,i==0?"Motor":i==1?"Mobil":"Helikopter",gading,true);
-            Tulis(kiri+25,558,18,!Siap?"Menunggu penyintas":!bisa?"Kirim rekaman melalui radio":"Arif dan "+(i==0?1:i==1?3:6)+" penyintas",redup);
+            Tulis(kiri+25,558,18,!Siap?"Menunggu penyintas":!bisa?"Kirim rekaman melalui radio":"Arif dan "+(i==0?1:i==1?3:orang.Count)+" penyintas",redup);
             if(bisa && GUI.Button(kotak,GUIContent.none,GUIStyle.none)) Berangkat(i);
         }
         if(Pilih(624,"Kembali mencari")) Ubah(Tahap.Main);

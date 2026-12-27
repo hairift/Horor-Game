@@ -3,7 +3,27 @@ using static Denah;
 
 public partial class Permainan
 {
-    bool DiGudang(Vector2Int sel)=>sel.y>=6 && sel.x<=6 || sel.x==7 && sel.y==10;
+    void AturPatroli()
+    {
+        kawanan[0].Jalur(new(6,3),new(4,1),new(0,1),new(0,5),new(6,5));
+        kawanan[1].Jalur(new(0,10),new(2,10),new(2,13),new(0,13));
+        kawanan[2].Jalur(new(16,9),new(12,9),new(12,4),new(16,4));
+        kawanan[3].Jalur(new(9,9),new(11,9),new(11,13),new(9,13));
+        kawanan[4].Jalur(new(14,9),new(14,7),new(14,9),new(11,9));
+        kawanan[5].Jalur(new(2,14),new(2,12),new(6,12),new(5,14));
+        kawanan[6].Jalur(new(16,15),new(11,15),new(11,13),new(16,13));
+        kawanan[7].Jalur(new(12,7),new(12,4),new(12,7),new(7,7));
+        kawanan[8].Jalur(new(26,6),new(26,4),new(22,4),new(22,6));
+        kawanan[9].Jalur(new(26,12),new(26,14),new(24,14),new(24,12),new(24,15),new(26,15),new(26,12),new(28,12));
+        kawanan[10].Jalur(new(34,4),new(34,6),new(32,6),new(32,4));
+        kawanan[11].Jalur(new(28,15),new(28,12),new(30,14),new(31,15));
+        kawanan[12].Jalur(new(0,23),new(2,23),new(2,17),new(0,17));
+        kawanan[13].Jalur(new(8,23),new(8,25),new(16,25),new(16,23));
+        kawanan[14].Jalur(new(24,19),new(22,19),new(22,23),new(20,23),new(20,25),new(24,25),new(24,23),new(26,23),new(26,21),new(24,21));
+        kawanan[15].Jalur(new(30,21),new(30,23),new(28,23),new(28,21));
+    }
+
+    bool DiGudang(Vector2Int sel)=>sel.y<16 && sel.y>=6 && sel.x<=6 || sel.x==7 && sel.y==10;
 
     void Ancaman(float detik)
     {
@@ -41,16 +61,16 @@ public partial class Permainan
         {
             if(m.lumpuh>0){m.Rebah(detik);continue;}
             var posisi=m.badan.position;
-            if(!pintuGudang && DiGudang(Sel(posisi))) continue;
+            bool gudangTertutup=!pintuGudang && DiGudang(Sel(posisi));
             m.tenang=Mathf.Max(0,m.tenang-detik);
-            if(amanAwal>0 || m.tenang>0)
+            if(!aktif || gudangTertutup || amanAwal>0 || m.tenang>0)
             {
-                m.Aksi("diam");
+                m.Patroli(rumah.denah,detik);
                 continue;
             }
-            if(m.memburu && (m.pengejaran>=8 || m.ingatan<=0))
+            if(m.memburu && (m.pengejaran>=BatasKejar || m.ingatan<=0))
             {
-                m.Reda(9);
+                m.Reda(tingkat==Tingkat.Mudah?13:tingkat==Tingkat.Sulit?6:9);
                 continue;
             }
             m.ingatan-=detik;
@@ -77,7 +97,7 @@ public partial class Permainan
             if(m.memburu) m.pengejaran+=detik;
             else
             {
-                m.curiga=Mathf.Clamp01(m.curiga+(tampak?detik/2.6f:-detik*1.4f));
+                m.curiga=Mathf.Clamp01(m.curiga+(tampak?detik/WaktuCuriga:-detik*1.4f));
                 if(tampak && m.curiga<1)
                 {
                     if(m.curiga>kecurigaan && (melihat || jarak<12))
@@ -106,7 +126,7 @@ public partial class Permainan
                     m.jeda=1.9f;
                     if(korban!=null)
                     {
-                        korban.nyawa=Mathf.Max(0,korban.nyawa-25);
+                        korban.nyawa=Mathf.Max(0,korban.nyawa-(tingkat==Tingkat.Mudah?15:tingkat==Tingkat.Sulit?34:25));
                         if(korban.nyawa==0)
                         {
                             korban.Jatuh(99999);
@@ -116,7 +136,7 @@ public partial class Permainan
                     }
                     else if(kebal<=0)
                     {
-                        nyawa=Mathf.Max(0,nyawa-(m.jenis=="dog"?25:34));
+                        nyawa=Mathf.Max(0,nyawa-(tingkat==Tingkat.Mudah?20:tingkat==Tingkat.Sulit?42:m.jenis=="dog"?25:34));
                         kebal=1.7f;
                         tenaga=Mathf.Max(.48f,tenaga);
                         efek.PlayOneShot(pecah,.64f);
@@ -137,17 +157,10 @@ public partial class Permainan
                 }
                 if(dekat<3.7f){m.Jalan(rumah.denah,target,detik*m.cepat,true);continue;}
             }
-            if(m.ingatan<=0)
-            {
-                if(m==rumah.penjaga)
-                {
-                    if(Jarak(posisi,Pusat(lintasan[patroli]))<.22f) patroli=(patroli+1)%lintasan.Length;
-                    m.tujuan=lintasan[patroli];
-                }
-                else m.tujuan=m.asal;
-            }
-            if(!pintuGudang && DiGudang(m.tujuan)) m.tujuan=rumah.gudang;
-            m.Jalan(rumah.denah,Pusat(m.tujuan),detik*(m.ingatan>0?m.cepat:1.35f));
+            if(m.ingatan<=0 || !pintuGudang && DiGudang(m.tujuan) ||
+                !katup && "YQ".Contains(rumah.denah.Isi(m.tujuan).ToString()))
+                m.Patroli(rumah.denah,detik);
+            else m.Jalan(rumah.denah,Pusat(m.tujuan),detik*m.cepat);
         }
         bahaya=Mathf.Max(bahaya,kebal*.54f);
     }

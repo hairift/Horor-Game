@@ -1,15 +1,21 @@
-# Pemeriksaan versi 0.5.0
+# Pengujian versi 0.6.0
 
-Build Windows x64 memakai Direct3D 11 pada Radeon Vega 8. Uji menghasilkan 96 pemeriksaan yang lulus dan 28 tangkapan layar berukuran 1280 × 720. Log terakhir berakhir dengan UJI SELESAI tanpa pengecualian, klip hilang atau kesalahan pemuatan.
+Aplikasi Windows x64 diuji dengan Direct3D 11 di Radeon Vega 8. Sesi terakhir menyelesaikan 161 pemeriksaan dan menyimpan 32 gambar berukuran 1280 × 720. Pemeriksaan dijalankan di aplikasi dengan argumen `-ujiRumah`. Lihat [panduan pengembangan](Pengembangan.md) dan [galeri](Galeri.md).
 
-- Aplikasi membuka menu, pengaturan, kredit dan komik. Pada akhir pemeriksaan Unity melaporkan mode layar penuh tanpa bingkai.
-- Pemeriksaan memastikan animasi tersedia untuk 12 musuh dan 6 penyintas. Model klinik, bangsal, sayap timur, menu dan denah diperiksa melalui gambar.
-- Arif memeriksa telepon, mengambil peralatan, mencoba sandi salah dan benar, mengaktifkan radio, membuka isolasi dan menemui keenam orang.
-- Pistol melumpuhkan selama 24 detik. Pisau melumpuhkan selama 14 detik. Pemeriksaan senapan memverifikasi pemakaian amunisi. Durasi 35 detik senapan berasal dari konfigurasi dan belum diukur secara terpisah.
-- Pemeriksaan keadaan musuh mencakup waktu curiga, pengejaran dan kehilangan jejak. Pemeriksaan serangan mencakup gugurnya penyintas, luka Arif, P3K, kekalahan dan mulai ulang.
-- Semua rute diperiksa terhadap susunan petak. Jalur melalui gudang tetap terkunci sebelum kunci dipakai. Pemeriksaan terpisah pada denah menghitung 302 petak yang terhubung saat pintu terbuka.
-- Ketiga kapasitas kendaraan diuji dengan enam orang di garasi.
+## Navigasi
 
-Uji menggunakan pengendali fisik Arif dan langkah waktu buatan. Musuh dilumpuhkan saat mengukur keberhasilan perjalanan enam orang. Uji serangan dijalankan terpisah. Belum ada pengujian satu sesi penuh oleh pemain baru atau pengukuran kinerja di berbagai laptop.
+- Peta menunjukkan telepon terlebih dahulu, lalu pistol setelah panggilan. Arah ke pistol berubah antara belok kiri, belok kanan dan putar balik ketika kamera diputar.
+- Saat Arif mengambil jalan yang salah, pemeriksaan memastikan jalur baru dimulai di petak saat ini dan tetap berakhir di tujuan pilihan. Penanda bisa dihapus dan penanda lokasi selesai otomatis saat tiba.
+- Peta berhenti sebelum pintu isolasi yang masih terkunci. Rute ke radio muncul setelah panel listrik diaktifkan.
+- Pilihan Mudah memberi dua kotak P3K dan panduan otomatis. Normal memberi panduan saat penanda dipasang. Sulit meniadakan panduan sambil berjalan dan mempersingkat waktu deteksi.
 
-Lihat [panduan menjalankan pengujian](Pengembangan.md) dan [galeri](Galeri.md).
+## Patroli dan evakuasi
+
+- Keenam belas musuh harus berpindah lebih dari satu meter di awal simulasi. Dalam pengujian lanjutan dengan deteksi dimatikan, setiap musuh harus berganti pos dalam waktu paling lama 45 detik simulasi.
+- Pengujian memeriksa ketersediaan animasi, deteksi tertunda, pengejaran dan kehilangan jejak.
+- Arif mengikuti jalur fisik untuk mengambil peralatan, mencoba sandi dan pilihan radio, membuka isolasi dan menemui sepuluh penyintas. Ketiga kapasitas kendaraan diperiksa.
+- Pengujian mengukur durasi pingsan akibat pistol dan pisau serta konsumsi peluru senapan. Luka, P3K, gugurnya penyintas, kekalahan, mulai ulang dan mode layar penuh juga diperiksa.
+
+## Batas pengujian
+
+Pengujian menggunakan langkah waktu buatan. Musuh dilumpuhkan saat menguji perjalanan penyintas ke garasi. Serangan diuji terpisah. Pilihan tingkat dan penanda diatur melalui kode pengujian. Hasil ini belum mewakili permainan manusia dari awal sampai akhir pada setiap tingkat atau semua spesifikasi laptop.

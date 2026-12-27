@@ -50,6 +50,7 @@ public partial class Permainan
         if(tahap==Tahap.Main)
         {
             Status();
+            Pemandu();
             if(kecurigaan>0)
             {
                 Ucapan(97,peringatan,18);
@@ -86,11 +87,12 @@ public partial class Permainan
             if(Pilih(634,"Kembali")) Ubah(Tahap.Main);
             return;
         }
+        if(tahap==Tahap.Kesulitan){Kesulitan();return;}
         if(tahap==Tahap.Menu)
         {
             Tulis(90,102,76,"The Last",gading,true);
             Tulis(83,168,133,"Knock",gading,true);
-            if(Pilih(395,"Masuk rumah")) Mulai();
+            if(Pilih(395,"Masuk rumah")) Ubah(Tahap.Kesulitan);
             if(Pilih(445,"Pengaturan")) {kembali=tahap;Ubah(Tahap.Atur);}
             if(Pilih(495,"Kredit")) {kembali=tahap;Ubah(Tahap.Kredit);}
             if(Pilih(545,"Keluar")) Application.Quit();
@@ -152,13 +154,13 @@ public partial class Permainan
                 Tulis(96,392,21,pistol?"Penyahut bangkit lagi setelah 24 detik. Bunyi pistol membuat lantai di barat bergetar.":"Kusimpan pistol di lemari barat. Peluru cadangan ada di lorong menuju pos timur.",redup);
                 Tulis(96,430,21,"Boneka itu mengejar cahaya. Anjing di ruang rawat bisa mengendusmu dalam gelap.",redup);
                 Tulis(96,492,24,"Pesan untuk Arif",gading,true);
-                Tulis(96,534,21,siaran?"Helikopter bisa membawa keenam orang dari atap garasi.":"Ambil sekring di barat laut. Nyalakan panel timur laut dan kirim kaset Mira lewat radio.",redup);
+                Tulis(96,534,21,siaran?"Helikopter bisa membawa sepuluh orang dari atap garasi.":"Ambil sekring di barat laut. Nyalakan panel timur laut dan kirim kaset Mira lewat radio.",redup);
                 }
                 if(Pilih(593,halaman==0?"Halaman berikutnya":"Halaman sebelumnya")) halaman=1-halaman;
                 if(Pilih(648,"Kembali")) Ubah(Tahap.Catatan);
                 break;
             case Tahap.Sandi:
-                Tulis(96,204,21,buku?"Ketukan Arif, balasan Mira, tahun yang berlalu.":"Di bawah peti terukir pesan. Periksa buku Ibu di ruang baca.",redup);
+                Tulis(96,204,21,buku && tingkat==Tingkat.Mudah?"Tiga ketukan, satu balasan, tujuh tahun. Coba 317.":buku?"Ketukan Arif, balasan Mira, tahun yang berlalu.":"Di bawah peti terukir pesan. Periksa buku Ibu di ruang baca.",redup);
                 Tulis(96,252,56,kode.PadRight(3,'·'),gading,true);
                 for(int i=0;i<10;i++)
                 {

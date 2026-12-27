@@ -1,6 +1,6 @@
-# Galeri The Last Knock versi 0.5.0
+# Galeri versi 0.6.0
 
-Aplikasi Windows, resolusi 1280 × 720. Pemeriksaan otomatis mengatur posisi beberapa musuh di tempat yang sama untuk membandingkan modelnya. Bagian akhir berisi bocoran.
+Tangkapan layar aplikasi Windows pada 1280 × 720. Posisi beberapa musuh diatur saat pengujian agar modelnya terlihat jelas. Ada bocoran akhir cerita.
 
 ## Menu
 
@@ -113,3 +113,19 @@ Aplikasi Windows, resolusi 1280 × 720. Pemeriksaan otomatis mengatur posisi beb
 ## Akhir
 
 ![Akhir](Akhir.png)
+
+## Kesulitan
+
+![Kesulitan](Kesulitan.png)
+
+## Panduan
+
+![Panduan](Panduan.png)
+
+## RuteUtara
+
+![RuteUtara](RuteUtara.png)
+
+## Tari
+
+![Tari](Tari.png)

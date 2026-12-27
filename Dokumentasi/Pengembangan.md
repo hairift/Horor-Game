@@ -10,6 +10,7 @@ Gunakan Unity Editor 6000.7.1f1 dengan dukungan Windows x64 Mono. Buka direktori
 | Assets/Arwah.cs | Pemuatan model, gerak, suara dan pingsan |
 | Assets/Perlawanan.cs | Tas, senjata, garis tembak, obat dan dialog |
 | Assets/Penyelamatan.cs | Sasaran musuh, pengawalan, serangan dan keberangkatan |
+| Assets/Pemandu.cs | Tingkat kesulitan, rute, peta kecil dan arah belokan |
 | Assets/Antarmuka.cs | Peta, tas, komik, pilihan kendaraan dan indikator |
 | Assets/Denah.cs | Sel, koneksi dan pencarian jalur melebar |
 | Assets/Rumah.cs | Dinding, furnitur, benda, animasi dan cahaya |

@@ -9,7 +9,7 @@ foreach ($nama in 'TheLastKnock.exe','TheLastKnock_Data','MonoBleedingEdge','Uni
     Copy-Item -LiteralPath (Join-Path $asal $nama) -Destination $tujuan -Recurse
 }
 Copy-Item "$asal/*.dll" -Destination $tujuan
-Copy-Item KREDIT.md,Efek.txt,Judul.txt,Teks.txt,Logo.png -Destination $tujuan
+Copy-Item LICENSE,KREDIT.md,Efek.txt,Judul.txt,Teks.txt,Logo.png -Destination $tujuan
 Copy-Item Dokumentasi/TheLastKnock.ico,Dokumentasi/LogoGelap.png -Destination $tujuan
 $panduan = (Get-Content README.md -Raw) -split '## Galeri lengkap'
 $petunjuk = ($panduan[0] -split "\r?\n") | Where-Object { $_ -notmatch '^!|^\*\*\[|^\[Logo' }

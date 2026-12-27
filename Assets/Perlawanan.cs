@@ -57,6 +57,16 @@ public partial class Permainan
         Tambah("Pasien","Perayap",31,15,1.82f,2.88f);
         orang.Add(new Arwah(rumah,"Nala","Nala",34,0,1.65f,2.52f));
         orang.Add(new Arwah(rumah,"Bayu","Bayu",34,15,1.79f,2.46f));
+        orang.Add(new Arwah(rumah,"Tari","Tari",0,25,1.61f,2.52f));
+        orang.Add(new Arwah(rumah,"Bima","Bima",9,25,1.79f,2.56f));
+        orang.Add(new Arwah(rumah,"Rini","Rini",24,19,1.66f,2.54f));
+        orang.Add(new Arwah(rumah,"Joko","Joko",34,25,1.76f,2.49f));
+        Tambah("Pasien","Pasien 52",0,19,1.95f,2.46f);
+        Tambah("dog","Pelacak",12,23,.98f,3.46f);
+        Tambah("hooded_figure","Penjaga utara",24,21,2,2.54f);
+        Tambah("Pasien","Perayap",30,23,1.88f,2.59f);
+        AturPatroli();
+        if(tingkat==Tingkat.Mudah) obat=2;
         foreach(var o in orang)
         {
             o.badan.rotation=Quaternion.Euler(0,o.nama=="Sari"?0:180,0);
@@ -102,6 +112,10 @@ public partial class Permainan
             1=>"“Kunci itu ada di peti. Tolong, bawa aku ke garasi.”",
             2=>"“Aku takut. Dia masih di balik pintu.”",
             4=>"“Kita ke garasi, ya? Tolong jagain aku.”",
+            6=>"“Aku Tari. Kita keluar lewat mana?”",
+            7=>"“Namaku Bima. Ayo, kita lewat sini.”",
+            8=>"“Lampunya mati lagi. Arif, tunggu aku!”",
+            9=>"“Aku dengar suara mesin. Itu mobil kita, kan?”",
             5=>"“Lewat sini, Rif. Aku tahu jalan ke garasi.”",
             _=>"“Kau dengar itu? Cepat, kita harus pergi.”"}));
     }
@@ -130,7 +144,7 @@ public partial class Permainan
     {
         pistol=true;
         peluru=4;
-        cadangan+=4;
+        cadangan+=tingkat==Tingkat.Mudah?8:tingkat==Tingkat.Sulit?2:4;
         PilihAlat(1);
         Pesan("Ayah menulis di gagang pistol. “Mereka cuma pingsan. Jangan tunggu mereka bangun.”");
     }

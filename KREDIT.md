@@ -2,6 +2,8 @@
 
 Proyek Hairift. Identitas visual, tata ruang, aturan permainan dan cerita disusun untuk proyek ini dengan bantuan Codex. Lingkungan menggunakan model dan tekstur siap pakai. Menu menampilkan adegan tiga dimensi yang dirender langsung.
 
+Kode asli Hairift dalam proyek ini menggunakan [Lisensi MIT](LICENSE). Materi pihak ketiga tetap mengikuti ketentuan masing-masing. Daftar di bawah mencatat asal materi yang digunakan.
+
 ## Musik dan efek
 
 - “Ghost Story” oleh Kevin MacLeod ([incompetech.com](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Ghost%20Story.mp3)), [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). Berkas asli dinamai Malam.mp3 dan diputar berulang.
@@ -21,11 +23,11 @@ Proyek Hairift. Identitas visual, tata ruang, aturan permainan dan cerita disusu
 
 [PSX Horror NPCs & Monsters, Lowbit Lab](https://lowbitlab.itch.io/free-psx-horror-npcs-sampler), CC0 1.0. Model Penyahut, Pelacak dan Boneka dihaluskan di Blender. Senapan, ikon, kawat, kunci dan struktur bangunan dirakit untuk proyek ini.
 
-[Low Poly Characters, kkyqr](https://kkyqr.itch.io/low-poly-characters-rigged-animated), CC0. Enam pemeran dari paket karakter dihaluskan dan diekspor ke FBX dengan gerak diam, berjalan, berlari, menyapa dan menunjuk.
+[Low Poly Characters, kkyqr](https://kkyqr.itch.io/low-poly-characters-rigged-animated), CC0. Sepuluh pemeran dari paket karakter dihaluskan dan diekspor ke FBX dengan gerak diam, berjalan, berlari, menyapa dan menunjuk.
 
 [Scary Zombie Pack, RRR PRO MEX](https://rrrpromex.itch.io/stylized-girl-scary-zombie-3d-pack), paket zombi gratis CC0 1.0. Model, tekstur dan gerak diam, berjalan, menyerang serta merangkak disatukan di Blender. Hanya paket gratis yang digunakan.
 
-Ilustrasi prolog, garasi, epilog dan kertas cetak biru dibuat dengan OpenAI ImageGen. Denah digambar oleh Unity berdasarkan petak aktif. Raung, Gertak, musik Kabut dan delapan potongan dialog Indonesia dibuat dengan OpenAI Sound. Semua rekaman diputar dari berkas lokal.
+Ilustrasi prolog, garasi, epilog dan kertas cetak biru dibuat dengan OpenAI ImageGen. Denah digambar oleh Unity berdasarkan petak aktif. Raung, Gertak, musik Kabut dan dua belas potongan dialog Indonesia dibuat dengan OpenAI Sound. Semua rekaman diputar dari berkas lokal.
 
 ## Model dan tekstur
 

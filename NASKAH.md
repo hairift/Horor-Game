@@ -32,6 +32,12 @@ Begitu Arif menolong seseorang, orang itu berlari ke garasi. Ia rentan sepanjang
 
 Sekring cadangan di barat laut rumah menghidupkan panel timur. Radio meminta Arif mengulang bunyi tiga ketukan. Balasan yang sama memancing musuh. Satu ketukan menghubungkan Arif dengan pos tujuh belas. Petugas menerima kaset dan mengirim helikopter.
 
+## Kompleks utara
+
+Dari persimpangan belakang klinik, Arif melihat lampu asrama di kejauhan. Empat lorong menuju kompleks itu. Tari memanggil dari sudut barat laut. Bima menunggu di ujung koridor asrama dan menunjukkan jalan. Di paviliun, Rini memanggil saat lampu mati. Dari aula paling timur, Joko mendengar mesin kendaraan.
+
+Empat penyintas ini dapat ditemui terpisah dari misi kartu isolasi. Menandai nama di denah membantu Arif mengikuti mereka saat mereka berlari menuju garasi.
+
 ## Pagi
 
 Arif memilih kendaraan di garasi. Komik penutup menghitung orang yang berangkat, yang gugur, serta yang tertinggal karena belum tiba atau kehabisan kursi. Jika bukti terkirim, petugas menyita arsip. Jika tidak, kejadian itu dicatat sebagai kebakaran. Bila semua ikut pulang, Mira mengetuk kaca satu kali dan Arif memeluknya. Bila masih ada yang hilang, telepon di pos kembali berdering.

@@ -1,20 +1,17 @@
-# Catatan revisi versi 0.5.0
+# Catatan revisi versi 0.6.0
 
-## Perubahan
+## Sudah diterapkan
 
-- [x] Menghapus ranjang kecil dari lorong. Tempat tidur klinik berada di ceruk bangsal.
-- [x] Memberi waktu eksplorasi awal, peringatan kecurigaan, batas pengejaran dan waktu pulih.
-- [x] Memperpanjang efek pisau, pistol dan senapan.
-- [x] Menggambar peta di atas kertas cetak biru dengan rute yang dapat dipilih.
-- [x] Menambah dua penyintas, kartu akses, panel, kamar isolasi dan sayap timur.
-- [x] Memasang model sipil, gestur, suara sintetis Indonesia dan musik tambahan.
-- [x] Memasang pasien baru serta menghaluskan tiga model lama di Blender.
-- [x] Menambahkan layar penuh tanpa bingkai dan pintasan F11.
-- [x] Mengumpulkan gambar permainan dalam satu galeri lipat di halaman utama.
+- [x] Mengganti kotak pemain dengan ikon manusia merah, bidang pandang dan jarum arah.
+- [x] Menambah peta kecil yang mengikuti gerakan, tujuan pilihan, jarak dan belokan.
+- [x] Menyediakan tingkat Mudah, Normal dan Sulit sebelum prolog.
+- [x] Mengarahkan Arif dari telepon ke pistol barat serta ke setiap tujuan berikutnya.
+- [x] Memberi setiap musuh rute patroli yang bisa dilanjutkan setelah kehilangan jejak.
+- [x] Menambah empat jalur ke kompleks utara serta empat penyintas dan empat musuh.
+- [x] Mencantumkan MIT untuk kode asli serta menyertakannya dalam paket Windows.
 
 ## Batas versi ini
 
-- [ ] Belum ada uji pemain independen pada berbagai laptop dan ukuran layar.
-- [ ] Setiap penyintas memiliki model berbeda. Mereka masih berbagi dua profil suara sintetis dan belum memiliki sinkronisasi bibir atau percakapan bebas.
-- [ ] Bentuk karakter bergaya gim horor, dengan animasi yang sudah disiapkan. Kualitas manusia fotorealistis belum tercapai.
-- [ ] Pilihan kendaraan masih berlangsung melalui komik. Belum ada kendali menyetir atau simpan otomatis.
+- [ ] Belum ada pengukuran kinerja pada beragam laptop atau uji mandiri oleh pemain baru.
+- [ ] Sepuluh penyintas berbagi dua profil suara sintetis. Belum ada sinkronisasi bibir atau percakapan bebas.
+- [ ] Keberangkatan kendaraan berlangsung melalui komik dan permainan selesai dalam satu sesi.

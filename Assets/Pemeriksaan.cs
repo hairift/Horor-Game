@@ -54,15 +54,29 @@ public partial class Permainan
     {
         yield return new WaitForSecondsRealtime(3);
         yield return Potret("Menu");
+        Ubah(Tahap.Kesulitan);
+        yield return Potret("Kesulitan");
         Ubah(Tahap.Atur);
         yield return Potret("Pengaturan");
         Ubah(Tahap.Kredit);
         yield return Potret("Kredit");
+        tingkat=Tingkat.Mudah;
         Mulai();
         yield return Potret("Prolog");
         Lanjut();Lanjut();Lanjut();
         Lihat(0);
         yield return Potret("Serambi");
+        Pastikan(obat==2 && Dipandu && WaktuCuriga>3,"Bantuan mudah");
+        var semula=kawanan.ConvertAll(m=>m.badan.position);
+        for(int i=0;i<60;i++) Ancaman(.025f);
+        for(int i=0;i<kawanan.Count;i++)
+            Pastikan(Jarak(semula[i],kawanan[i].badan.position)>1,"Patroli "+i+" "+kawanan[i].nama);
+        pilihanPeta=new Vector2Int(34,15);
+        HitungRute();
+        Pastikan(terhalang && jalur[^1]==new Vector2Int(34,14),"Rute isolasi terkunci");
+        pilihanPeta=null;
+        HitungRute();
+        Pastikan(jalur[^1]==new Vector2Int(3,1),"Telepon tujuan pertama");
         foreach(var sosok in System.Linq.Enumerable.Concat(kawanan,orang))
         {
             var badan=sosok.badan.GetComponentInChildren<SkinnedMeshRenderer>();
@@ -72,7 +86,7 @@ public partial class Permainan
         void Ke(int x,int y)
         {
             var akhir=new Vector2Int(x,y);
-            for(int i=0;i<65 && Sel(transform.position)!=akhir;i++)
+            for(int i=0;i<rumah.denah.Ruang.Count && Sel(transform.position)!=akhir;i++)
             {
                 var langkah=rumah.denah.Berikut(Sel(transform.position),akhir);
                 Jalan(langkah.x,langkah.y);
@@ -81,8 +95,29 @@ public partial class Permainan
             Pastikan(Sel(transform.position)==akhir,"Tiba "+akhir);
         }
         Ke(3,1); Gunakan();
+        HitungRute();
+        Pastikan(namaTujuan=="Ambil pistol" && Instruksi()=="Belok kiri","Belokan pistol barat");
+        yield return Potret("Panduan");
+        Lihat(180);
+        Pastikan(Instruksi()=="Belok kanan","Arah mengikuti kamera");
+        Lihat(90);
+        Pastikan(Instruksi()=="Putar balik","Arah berlawanan");
         Ubah(Tahap.Peta);yield return Potret("Petunjuk");Ubah(Tahap.Main);
+        tingkat=Tingkat.Sulit;
+        Pastikan(!Dipandu && WaktuCuriga<2 && BatasKejar==10,"Tingkat sulit");
+        tingkat=Tingkat.Normal;
+        Pastikan(!Dipandu,"Normal menunggu penanda");
+        Tandai(new Vector2Int(0,1),false);
+        HitungRute();
+        Pastikan(Dipandu && jalur.Count==4,"Penanda normal");
+        Ke(2,1);Ke(2,2);
+        HitungRute();
+        Pastikan(jalur[0]==new Vector2Int(2,2) && jalur[1]==new Vector2Int(2,1) && jalur[^1]==new Vector2Int(0,1),"Hitung ulang setelah salah belok");
+        Tandai(jalur[0],true);
+        Pastikan(!Manual,"Hapus penanda");
+        Tandai(new Vector2Int(0,1),false);
         Ke(0,1); Gunakan();
+        Pastikan(!Manual,"Penanda hilang saat tiba");
         Lihat(90);
         var m=rumah.penjaga;
         m.Tempat(transform.position+Vector3.right*3-Vector3.up*transform.position.y);
@@ -130,6 +165,7 @@ public partial class Permainan
         Ke(0,11);Gunakan();
         Ke(3,0);Lihat(180);Gunakan();
         Ke(9,5);Gunakan();
+        HitungRute();Pastikan(TujuanPeta()=='V',"Rute radio");
         Ke(9,3);Gunakan();
         yield return Potret("Radio");
         JawabRadio(true);Pastikan(!siaran,"Suara tiruan");
@@ -150,6 +186,16 @@ public partial class Permainan
         Ke(34,0);Gunakan();
         Ke(34,14);Lihat(0);yield return Potret("Bayu");
         Ke(34,15);Gunakan();
+        ikuti=orang[6];
+        HitungRute();
+        Pastikan(jalur[^1]==ikuti.asal && !terhalang,"Panduan penyintas");
+        Ubah(Tahap.Peta);yield return Potret("RuteUtara");Ubah(Tahap.Main);
+        Ke(34,25);Gunakan();
+        Ke(24,19);Gunakan();
+        Ke(9,25);Gunakan();
+        Ke(0,24);Lihat(0);sisaPesan=0;yield return Potret("Tari");
+        Ke(0,25);Gunakan();
+        ikuti=null;
         Ubah(Tahap.Peta);yield return Potret("Peta");
         Ubah(Tahap.Tas);yield return Potret("Tas");
         Ubah(Tahap.Main);
@@ -157,13 +203,13 @@ public partial class Permainan
         Pastikan(tahap==Tahap.Garasi,"Tempat evakuasi");
 
         foreach(var musuh in kawanan) musuh.Jatuh(150);
-        for(int i=0;i<2000 && Selamat<6;i++) Ancaman(.05f);
-        Pastikan(Selamat==6,"Enam penyintas tiba");
+        for(int i=0;i<2700 && Selamat<10;i++) Ancaman(.05f);
+        Pastikan(Selamat==10,"Sepuluh penyintas tiba");
         yield return Potret("Garasi");
         for(int i=0;i<3;i++)
         {
             Ubah(Tahap.Garasi);Berangkat(i);
-            Pastikan(penumpang==(i==0?1:i==1?3:6),"Kapasitas "+i);
+            Pastikan(penumpang==(i==0?1:i==1?3:10),"Kapasitas "+i);
         }
         yield return Potret("Epilog");Lanjut();Lanjut();yield return Potret("Akhir");
         Ubah(Tahap.Main);
@@ -187,6 +233,17 @@ public partial class Permainan
         Pastikan(!Physics.Raycast(transform.position,Vector3.forward,.1f),"Serambi terbuka");
         Pastikan(Physics.Linecast(Pusat(rumah.gudang)+Vector3.up,Pusat(new(3,6))+Vector3.up),"Gudang masih terkunci");
         aktif=true;
+        // Periksa putaran lanjutan tanpa memicu perburuan.
+        amanAwal=90;
+        var awalPatroli=kawanan.ConvertAll(musuh=>musuh.tujuan);
+        var pindah=new bool[kawanan.Count];
+        for(int i=0;i<900;i++)
+        {
+            Ancaman(.05f);
+            for(int j=0;j<kawanan.Count;j++)
+                if(kawanan[j].tujuan!=awalPatroli[j]) pindah[j]=true;
+        }
+        for(int j=0;j<pindah.Length;j++) Pastikan(pindah[j],"Ganti pos "+j);
         m=rumah.penjaga;
         m.Tempat(Pusat(new(3,1)));
         m.badan.rotation=Quaternion.Euler(0,180,0);
