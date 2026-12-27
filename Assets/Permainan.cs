@@ -5,7 +5,11 @@ using static Denah;
 public partial class Permainan : MonoBehaviour
 {
     enum Tahap { Prolog, Tas, Peta, Garasi, Menu, Main, Jeda, Kalah, Sandi, Catatan, Arsip, Radio, Serang, Tamat, Atur, Kredit }
-    bool tertipu;
+    bool tertipu, kartu, katup;
+    AudioSource suasana;
+    float amanAwal;
+    string peringatan;
+    float kecurigaan;
     int halaman;
     Tahap tahap, kembali;
     Rumah rumah;
@@ -29,6 +33,7 @@ public partial class Permainan : MonoBehaviour
     {
         uji=System.Array.Exists(System.Environment.GetCommandLineArgs(),a=>a=="-ujiRumah");
         Application.runInBackground=uji;
+        if(!uji) Layar(PlayerPrefs.GetInt("layarPenuh",1)==1);
         QualitySettings.vSyncCount=0;
         QualitySettings.pixelLightCount=5;
         Application.targetFrameRate=60;
@@ -63,6 +68,11 @@ public partial class Permainan : MonoBehaviour
         musik.clip=Resources.Load<AudioClip>("Malam");
         musik.volume=.52f;
         musik.Play();
+        suasana=gameObject.AddComponent<AudioSource>();
+        suasana.clip=Resources.Load<AudioClip>("Kabut");
+        suasana.loop=true;
+        suasana.volume=0;
+        suasana.Play();
         efek=gameObject.AddComponent<AudioSource>();
         kiri=Resources.Load<AudioClip>("Kiri");
         kanan=Resources.Load<AudioClip>("Kanan");
@@ -124,7 +134,11 @@ public partial class Permainan : MonoBehaviour
         rumah.Hapus();
         rumah=new Rumah();
         SiapkanPerlawanan();
-        tertipu=false;
+        tertipu=kartu=katup=false;
+        pilihanPeta=null;
+        amanAwal=22;
+        kecurigaan=0;
+        peringatan="";
         halaman=0;
         tubuh.transform.position=Pusat(rumah.denah.Pintu);
         tubuh.enabled=true;
@@ -150,8 +164,19 @@ public partial class Permainan : MonoBehaviour
         senter.intensity=Mathf.Lerp(.48f,2.05f,Mathf.InverseLerp(1,5,jarak));
     }
 
+    void Layar(bool penuh)
+    {
+        Screen.SetResolution(penuh?Display.main.systemWidth:1280,penuh?Display.main.systemHeight:720,
+            penuh?FullScreenMode.FullScreenWindow:FullScreenMode.Windowed);
+        PlayerPrefs.SetInt("layarPenuh",penuh?1:0);
+    }
+
     void Update()
     {
+        if(!uji && Input.GetKeyDown(KeyCode.F11)) Layar(!Screen.fullScreen);
+        float campuran=tahap==Tahap.Main && (Sel(transform.position).x>=10 || bahaya>.28f)?1:0;
+        suasana.volume=Mathf.MoveTowards(suasana.volume,campuran*.55f,Time.deltaTime*.28f);
+        musik.volume=Mathf.MoveTowards(musik.volume,.52f-campuran*.39f,Time.deltaTime*.22f);
         if(!uji && (tahap==Tahap.Prolog || tahap==Tahap.Tamat) && Input.GetKeyDown(KeyCode.Space)) { Lanjut(); return; }
         if(!uji && (tahap==Tahap.Tas || tahap==Tahap.Peta || tahap==Tahap.Garasi))
         {
@@ -245,6 +270,8 @@ public partial class Permainan : MonoBehaviour
         if(!sekring) return "Cari sekring di barat laut rumah untuk mengaktifkan radio.";
         if(!listrik) return "Pasang sekring di panel timur rumah.";
         if(!siaran) return "Kirim kaset ke pos lewat radio di sisi timur rumah.";
+        if(!kartu) return "Ambil kartu akses di arsip utara sayap timur.";
+        if(!katup) return "Pakai kartu di panel isolasi untuk membuka kamar Nala dan Bayu.";
         if(orang.Exists(o=>!o.ikut)) return "Cari tanda tanya di peta. Temui para penyintas atau pergi ke garasi.";
         return "Lindungi penyintas sampai tiba di garasi. Pilih kendaraan di sana.";
     }
@@ -252,6 +279,7 @@ public partial class Permainan : MonoBehaviour
     void Perbarui(float detik,bool tekan)
     {
         waktu+=detik;
+        amanAwal=Mathf.Max(0,amanAwal-detik);
         sisaPesan-=detik;
         jedaLempar-=detik;
         petunjuk="";
@@ -265,6 +293,8 @@ public partial class Permainan : MonoBehaviour
         else
         {
             petunjuk=isi switch {
+                'W' when !kartu=>"Ambil kartu akses isolasi",
+                'Z' when !katup=>"Periksa panel isolasi",
                 'L' when !pistol=>"Ambil pistol dari lemari Ayah",
                 'M' when !sekring=>"Periksa kotak alat",
                 'D' when !listrik=>"Periksa panel listrik",
@@ -314,6 +344,24 @@ public partial class Permainan : MonoBehaviour
             case 'X':
                 if(!putus || !kuningan) Pesan("Buka jalur halaman di serambi dengan tang dan kunci kuningan.");
                 else Ubah(Tahap.Garasi);
+                break;
+            case 'W':
+                kartu=true;
+                rumah.sasaran[sel].gameObject.SetActive(false);
+                Pesan("Daftar isolasi. Nala di kamar selatan, Bayu di utara. Cari panel pengunci.");
+                break;
+            case 'Z':
+                if(!kartu) Pesan("Panel perlu kartu dari arsip utara sayap timur.");
+                else
+                {
+                    katup=true;
+                    foreach(var pintu in rumah.isolasi) pintu.gameObject.SetActive(false);
+                    Pesan("Kedua kamar terbuka. Periksa ujung utara dan selatan sayap timur.");
+                }
+                break;
+            case 'Y': case 'Q':
+                if(!katup){Pesan("Buka pengunci di panel isolasi.");break;}
+                Tolong(orang.FindIndex(o=>o.asal==sel));
                 break;
             case 'N':case 'J':case 'I':case 'U':
                 Tolong(orang.FindIndex(o=>o.asal==sel));
@@ -365,7 +413,7 @@ public partial class Permainan : MonoBehaviour
             case 'F':
                 telepon=aktif=true;
                 Bicara(4);
-                Pesan("Mira   “Mas, ambil pistol di lemari barat. Kunci gudang ada di kamar Ibu.”");
+                Pesan("Mira   “Mas, ambil pistol di lemari barat.”");
                 break;
             case 'K':
                 kunci=aktif=true;
@@ -454,9 +502,10 @@ public partial class Permainan : MonoBehaviour
         if(!aktif) return;
         foreach(var musuh in kawanan)
         {
-            if(Jarak(musuh.badan.position,Pusat(sel))> (lama<=2?10:18)) continue;
+            if(musuh.tenang>0 || musuh.lumpuh>0 || musuh.memburu || amanAwal>0) continue;
+            if(Jarak(musuh.badan.position,Pusat(sel))>(lama<=2?5:12)) continue;
             musuh.tujuan=sel;
-            musuh.ingatan=lama;
+            musuh.ingatan=Mathf.Min(lama,3.6f);
         }
     }
 }

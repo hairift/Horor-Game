@@ -14,6 +14,7 @@ public sealed class Rumah
     public readonly Transform gerbang;
     public readonly Arwah penjaga;
     public readonly GameObject kawat;
+    public readonly List<Transform> isolasi=new();
     public readonly Vector2Int gudang=new(3,5);
 
     const string Kayu="oak_wood_planks";
@@ -86,7 +87,7 @@ public sealed class Rumah
         if(nama==Kayu) hasil.color=new Color(.39f,.28f,.21f);
         if(nama.EndsWith("_atlas"))
         {
-            hasil.mainTexture.filterMode=FilterMode.Point;
+            hasil.mainTexture.filterMode=FilterMode.Bilinear;
             hasil.color=nama=="hooded_figure_atlas"?new Color(.86f,.59f,.5f):new Color(.59f,.54f,.49f);
         }
         if(nama=="service_pistol") hasil.color=new Color(.43f,.45f,.46f);
@@ -162,7 +163,7 @@ public sealed class Rumah
     {
         Vector3 pusat=Pusat(sel);
         char isi=denah.Isi(sel);
-        Balok(pusat-Vector3.up*.1f,new(Ukuran,.2f,Ukuran),0,sel.x>=10 && sel.y>2?"worn_tile_floor":sel.y>=6 || sel.x>=10?"concrete_floor_damaged_01":"herringbone_parquet",true);
+        Balok(pusat-Vector3.up*.1f,new(Ukuran,.2f,Ukuran),0,sel.x>=17?"herringbone_parquet":sel.x>=10 && sel.y>2?"worn_tile_floor":sel.y>=6 || sel.x>=10?"concrete_floor_damaged_01":"herringbone_parquet",true);
         Balok(pusat+Vector3.up*3.55f,new(Ukuran,.2f,Ukuran),0,"ceiling_interior",true);
         if(sel.x>=10 || sel.y>=9 || sel.y>=7 && sel.x>=7)
         {
@@ -201,7 +202,7 @@ public sealed class Rumah
             if(!terisi && "KBTCRFAMVD".IndexOf(isi)<0)
             {
                 string nama=isi switch {
-                    'a'=>"ArmChair_01",'b'=>"GothicBed_01",'s'=>"wooden_bookshelf_worn",
+                    'a'=>"ArmChair_01",'b'=>"vintage_wooden_drawer_01",'s'=>"wooden_bookshelf_worn",
                     'r'=>"Rockingchair_01",'t'=>"wheelchair_01",'k' or 'L'=>"GothicCabinet_01",
                     'P'=>"vintage_grandfather_clock_01",_=>sel.y>=6?"wooden_crate_01":"GothicCommode_01"};
                 var perabot=Model(nama,letak,sudut+180,2.65f,2.53f,1.06f);
@@ -264,7 +265,19 @@ public sealed class Rumah
 
     void Sayap(Vector2Int sel,Vector3 pusat,char isi)
     {
-        bool klinik=sel.x>=9 && sel.y>=3;
+        bool timur=sel.x>=17;
+        bool klinik=sel.x>=9 && sel.y>=3 && !timur;
+        if(isi=='E')
+        {
+            var ranjang=Model("old_bed_frame",pusat+Vector3.right*.87f,0,2.4f,2.32f,2.32f);
+            var ukuran=ranjang.GetComponent<BoxCollider>().bounds.size;
+            if(ukuran.x>ukuran.z) ranjang.Rotate(0,90,0);
+        }
+        if(isi=='Y' || isi=='Q')
+        {
+            float sisiPintu=isi=='Y'?1:-1;
+            isolasi.Add(Model("large_castle_door",pusat+Vector3.forward*1.9f*sisiPintu,isi=='Y'?0:180,3.4f,3.8f,.42f));
+        }
         int pola=sel.x*7+sel.y;
         bool ada=false;
         for(int i=0;i<4;i++)
@@ -274,7 +287,7 @@ public sealed class Rumah
             var sisi=Vector3.Cross(Vector3.up,depan);
             var tepi=pusat+depan*1.9f;
             int sudut=i*90;
-            Balok(tepi+Vector3.up*1.72f,new(3.81f,3.46f,.12f),sudut,klinik?"ceiling_interior":"red_plaster_weathered");
+            Balok(tepi+Vector3.up*1.72f,new(3.81f,3.46f,.12f),sudut,timur?(sel.y<7?"decrepit_wallpaper":"blue_plaster_weathered"):klinik?"ceiling_interior":"red_plaster_weathered");
             Balok(tepi+Vector3.up*.65f,new(3.81f,1.3f,.16f),sudut,klinik?"square_tiled_wall":Kayu);
             Balok(tepi+Vector3.up*1.29f,new(3.81f,.075f,.21f),sudut,"Baja");
             if(klinik && pola%4==0)
@@ -285,7 +298,26 @@ public sealed class Rumah
             if(ada) continue;
             ada=true;
             var tempat=tepi-depan*.65f;
-            if(isi=='H' || isi=='S' || klinik && pola%5==0 && isi=='.')
+            if(isi=='W' || isi=='Z')
+            {
+                var meja=Model("vintage_wooden_drawer_01",tempat,sudut+180,1.05f,1.7f,1.1f);
+                tempat.y=meja.GetComponent<BoxCollider>().bounds.max.y+.012f;
+                sasaran[sel]=Model(isi=='W'?"binder_notebook":"power_box_01",tempat,sudut+180,.82f,.8f,.73f,false);
+                Lampu(tempat+Vector3.up,hangat,4,2);
+            }
+            else if(timur && isi=='.')
+            {
+                string nama=(pola%9) switch {
+                    0=>"ornate_mirror_01",1=>"painted_wooden_bench",2=>"gothic_statue",
+                    3=>"painted_wooden_stool",4=>"wooden_bookshelf_worn",5=>"vintage_wooden_drawer_01",_=>""};
+                if(nama=="ornate_mirror_01") Model(nama,tepi-depan*.21f+Vector3.up*1.38f,sudut+180,1.45f,1.4f,.29f,false);
+                else if(nama!="")
+                {
+                    var bagian=Model(nama,tempat,sudut+180,2.64f,2.6f,1.08f);
+                    if(pola%9==5) Model("mantel_clock_01",tempat+Vector3.up*bagian.GetComponent<BoxCollider>().bounds.max.y,sudut+180,.51f,.54f,.4f,false);
+                }
+            }
+            else if(isi=='H' || isi=='S' || klinik && pola%5==0 && isi=='.')
             {
                 var meja=Model(klinik?"metal_office_desk":"wooden_crate_02",tempat,sudut+180,.96f,2.15f,1.13f);
                 tempat.y=meja.GetComponent<BoxCollider>().bounds.max.y+.02f;
@@ -294,16 +326,17 @@ public sealed class Rumah
             }
             else if(isi=='.' && pola%3!=0)
             {
-                string nama=klinik?(pola%2==0?"old_bed_frame":"wheelchair_01"):(pola%2==0?"industrial_storage_cart":"wooden_ladder");
-                Model(nama,tempat,sudut+(nama=="old_bed_frame"?90:180),2.8f,1.17f,nama=="old_bed_frame"?2.5f:1.19f);
+                string nama=klinik?"wheelchair_01":(pola%2==0?"industrial_storage_cart":"wooden_ladder");
+                Model(nama,tempat,sudut+180,2.8f,1.17f,1.19f);
             }
             if(pola%3==0)
                 Model("industrial_caged_sconce",tepi-depan*.18f+Vector3.up*2.12f,sudut+180,.52f,.5f,.35f,false);
         }
         if(pola%2==0 || isi!='.')
         {
-            Model("hanging_industrial_lamp",pusat+Vector3.up*2.8f,0,.68f,.68f,.68f,false);
-            Lampu(pusat+Vector3.up*2.54f,isi=='X'?hangat:klinik?new Color(.54f,.91f,.81f):dingin,6,1.7f);
+            if(timur) Model("Chandelier_01",pusat+Vector3.up*2.49f,0,.91f,1.25f,1.25f,false);
+            else Model("hanging_industrial_lamp",pusat+Vector3.up*2.8f,0,.68f,.68f,.68f,false);
+            Lampu(pusat+Vector3.up*2.54f,timur && sel.y<10 || isi=='X'?hangat:klinik?new Color(.54f,.91f,.81f):dingin,6,1.7f);
         }
         if(isi=='X')
         {

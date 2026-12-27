@@ -50,6 +50,11 @@ public partial class Permainan
         if(tahap==Tahap.Main)
         {
             Status();
+            if(kecurigaan>0)
+            {
+                Ucapan(97,peringatan,18);
+                Garis(lebar*.5f-58,131,116*kecurigaan,2,gading);
+            }
             if(!sembunyi)
             {
                 float x=lebar*.5f;
@@ -69,7 +74,7 @@ public partial class Permainan
             if(tenaga<.98f) Garis((lebar-112)/2,694,112*tenaga,2,redup);
             if(petunjuk!="" && bahaya<.76f && !bidik) Ucapan(478,"E    "+petunjuk,22);
             if(sisaPesan>0) Ucapan(563,pesan,25);
-            if(waktu<18) Ucapan(641,"M   Peta       B   Tas       H   Obati       Tab   Catatan       F   Senter       Shift   Lari       Q   Botol",17);
+            if(waktu<18) Ucapan(641,"M   Peta       B   Tas       H   Obati       Tab   Catatan       F   Senter       Shift   Lari       F11   Layar",17);
             return;
         }
         if(tahap==Tahap.Prolog || tahap==Tahap.Tamat) { Komik();return; }
@@ -144,10 +149,10 @@ public partial class Permainan
                 Tulis(96,245,21,"Mira memergokiku di bangsal. Ia melihat nama pasien pertama di daftar uji genetik.",redup);
                 Tulis(96,286,21,"Namaku sendiri. Kukunci pintu dari luar sebelum tanganku mulai berubah.",redup);
                 Tulis(96,347,24,"18 Oktober     Pukul 01.40",gading,true);
-                Tulis(96,392,21,pistol?"Penyahut bangkit lagi setelah tujuh detik. Bunyi pistol membuat lantai di barat bergetar.":"Kusimpan pistol di lemari barat. Peluru cadangan ada di lorong menuju pos timur.",redup);
+                Tulis(96,392,21,pistol?"Penyahut bangkit lagi setelah 24 detik. Bunyi pistol membuat lantai di barat bergetar.":"Kusimpan pistol di lemari barat. Peluru cadangan ada di lorong menuju pos timur.",redup);
                 Tulis(96,430,21,"Boneka itu mengejar cahaya. Anjing di ruang rawat bisa mengendusmu dalam gelap.",redup);
                 Tulis(96,492,24,"Pesan untuk Arif",gading,true);
-                Tulis(96,534,21,siaran?"Helikopter bisa membawa keempat orang dari atap garasi.":"Ambil sekring di barat laut. Nyalakan panel timur laut dan kirim kaset Mira lewat radio.",redup);
+                Tulis(96,534,21,siaran?"Helikopter bisa membawa keenam orang dari atap garasi.":"Ambil sekring di barat laut. Nyalakan panel timur laut dan kirim kaset Mira lewat radio.",redup);
                 }
                 if(Pilih(593,halaman==0?"Halaman berikutnya":"Halaman sebelumnya")) halaman=1-halaman;
                 if(Pilih(648,"Kembali")) Ubah(Tahap.Catatan);
@@ -181,7 +186,7 @@ public partial class Permainan
                 AudioListener.volume=volume;
                 terang=Geser(354,"Kecerahan",terang,.7f,2);
                 peka=Geser(440,"Kepekaan tetikus",peka,.5f,4);
-                if(Pilih(526,Screen.fullScreen?"Mode jendela":"Layar penuh")) Screen.fullScreen=!Screen.fullScreen;
+                if(Pilih(526,Screen.fullScreen?"Mode jendela":"Layar penuh")) Layar(!Screen.fullScreen);
                 if(Pilih(590,"Simpan dan kembali"))
                 {
                     PlayerPrefs.SetFloat("peka",peka);

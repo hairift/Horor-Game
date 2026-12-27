@@ -19,9 +19,13 @@ Proyek Hairift. Identitas visual, tata ruang, aturan permainan dan cerita disusu
 
 ## Karakter dan ilustrasi
 
-[PSX Horror NPCs & Monsters, sampel gratis Lowbit Lab](https://lowbitlab.itch.io/free-psx-horror-npcs-sampler), CC0 1.0. Enam model beserta tekstur dan gerak asli. Dua model manusia dipakai ulang untuk empat penyintas. Senapan, ikon antarmuka, kawat, kunci dan struktur bangunan dirakit untuk proyek ini.
+[PSX Horror NPCs & Monsters, Lowbit Lab](https://lowbitlab.itch.io/free-psx-horror-npcs-sampler), CC0 1.0. Model Penyahut, Pelacak dan Boneka dihaluskan di Blender. Senapan, ikon, kawat, kunci dan struktur bangunan dirakit untuk proyek ini.
 
-Ilustrasi prolog, garasi dan epilog dibuat dengan OpenAI ImageGen. Raung dan Gertak dibuat dengan OpenAI Sound. Dialog sintetis memakai suara Indonesia Gadis dan Ardi dari Microsoft melalui edge-tts. Semua rekaman diputar dari berkas lokal.
+[Low Poly Characters, kkyqr](https://kkyqr.itch.io/low-poly-characters-rigged-animated), CC0. Enam pemeran dari paket karakter dihaluskan dan diekspor ke FBX dengan gerak diam, berjalan, berlari, menyapa dan menunjuk.
+
+[Scary Zombie Pack, RRR PRO MEX](https://rrrpromex.itch.io/stylized-girl-scary-zombie-3d-pack), paket zombi gratis CC0 1.0. Model, tekstur dan gerak diam, berjalan, menyerang serta merangkak disatukan di Blender. Hanya paket gratis yang digunakan.
+
+Ilustrasi prolog, garasi, epilog dan kertas cetak biru dibuat dengan OpenAI ImageGen. Denah digambar oleh Unity berdasarkan petak aktif. Raung, Gertak, musik Kabut dan delapan potongan dialog Indonesia dibuat dengan OpenAI Sound. Semua rekaman diputar dari berkas lokal.
 
 ## Model dan tekstur
 
@@ -35,7 +39,6 @@ Ilustrasi prolog, garasi dan epilog dibuat dengan OpenAI ImageGen. Raung dan Ger
 - [ceiling_interior](https://polyhaven.com/a/ceiling_interior) oleh Dimitrios Savva
 - [Chandelier_01](https://polyhaven.com/a/Chandelier_01) oleh Kirill Sannikov
 - [decrepit_wallpaper](https://polyhaven.com/a/decrepit_wallpaper) oleh Rob Tuytel
-- [GothicBed_01](https://polyhaven.com/a/GothicBed_01) oleh Kirill Sannikov
 - [GothicCabinet_01](https://polyhaven.com/a/GothicCabinet_01) oleh Kirill Sannikov
 - [GothicCommode_01](https://polyhaven.com/a/GothicCommode_01) oleh Kirill Sannikov
 - [herringbone_parquet](https://polyhaven.com/a/herringbone_parquet) oleh Jenelle van Heerden, Sergej Majboroda
@@ -72,3 +75,9 @@ Ilustrasi prolog, garasi dan epilog dibuat dengan OpenAI ImageGen. Raung dan Ger
 - [worn_tile_floor](https://polyhaven.com/a/worn_tile_floor) oleh Dimitrios Savva
 - [square_tiled_wall](https://polyhaven.com/a/square_tiled_wall) oleh Charlotte Baglioni
 - [concrete_floor_damaged_01](https://polyhaven.com/a/concrete_floor_damaged_01) oleh Rob Tuytel
+- [painted_wooden_bench](https://polyhaven.com/a/painted_wooden_bench) oleh Kirill Sannikov
+- [vintage_wooden_drawer_01](https://polyhaven.com/a/vintage_wooden_drawer_01) oleh James Ray Cock
+- [gothic_statue](https://polyhaven.com/a/gothic_statue) oleh Benny Weimer
+- [ornate_mirror_01](https://polyhaven.com/a/ornate_mirror_01) oleh James Ray Cock
+- [mantel_clock_01](https://polyhaven.com/a/mantel_clock_01) oleh Yann Kervran dan Rico Cilliers
+- [painted_wooden_stool](https://polyhaven.com/a/painted_wooden_stool) oleh Kirill Sannikov

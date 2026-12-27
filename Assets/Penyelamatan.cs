@@ -7,7 +7,8 @@ public partial class Permainan
 
     void Ancaman(float detik)
     {
-        bahaya=0;
+        bahaya=kecurigaan=0;
+        peringatan="";
         foreach(var o in orang)
         {
             if(o.nyawa==0){o.Rebah(detik);continue;}
@@ -16,7 +17,16 @@ public partial class Permainan
             {
                 var arahLihat=transform.position-o.badan.position;
                 arahLihat.y=0;
-                if(arahLihat.magnitude>.2f) o.badan.rotation=Quaternion.LookRotation(arahLihat);
+                bool dekatPemain=arahLihat.magnitude<7 && !Physics.Linecast(transform.position,o.badan.position+Vector3.up);
+                if(dekatPemain && arahLihat.magnitude>.2f)
+                    o.badan.rotation=Quaternion.RotateTowards(o.badan.rotation,Quaternion.LookRotation(arahLihat),detik*140);
+                o.Aksi(dekatPemain && (waktu+o.asal.x)%5<2?"sapa":"diam");
+                continue;
+            }
+            if(o.salam>0)
+            {
+                o.salam-=detik;
+                o.Aksi("tunjuk");
                 continue;
             }
             if(Sel(o.badan.position)==garasi)
@@ -32,16 +42,28 @@ public partial class Permainan
             if(m.lumpuh>0){m.Rebah(detik);continue;}
             var posisi=m.badan.position;
             if(!pintuGudang && DiGudang(Sel(posisi))) continue;
+            m.tenang=Mathf.Max(0,m.tenang-detik);
+            if(amanAwal>0 || m.tenang>0)
+            {
+                m.Aksi("diam");
+                continue;
+            }
+            if(m.memburu && (m.pengejaran>=8 || m.ingatan<=0))
+            {
+                m.Reda(9);
+                continue;
+            }
             m.ingatan-=detik;
             m.jeda-=detik;
             var mataMusuh=posisi+Vector3.up*m.tinggi*.76f;
             float jarak=Jarak(posisi,transform.position);
-            bool melihat=!sembunyi && jarak<(m.jenis=="dog"?13:senter.enabled?11:4.5f)
-                && !Physics.Linecast(transform.position,mataMusuh);
-            if(melihat) bahaya=Mathf.Max(bahaya,Mathf.Clamp01(1-jarak/8));
+            float jangkauan=m.memburu?10:m.jenis=="dog"?7:senter.enabled?8:3.6f;
+            bool depan=jarak<2.4f || Vector3.Dot(m.badan.forward,(tubuh.transform.position-posisi).normalized)>.22f;
+            bool melihat=!sembunyi && jarak<jangkauan && (depan || m.memburu) &&
+                !Physics.Linecast(transform.position,mataMusuh);
             var target=tubuh.transform.position;
             Arwah korban=null;
-            float dekat=melihat?jarak:9;
+            float dekat=melihat?jarak:5;
             foreach(var o in orang)
             {
                 if(!o.ikut || o.aman || o.nyawa==0) continue;
@@ -51,10 +73,28 @@ public partial class Permainan
                 dekat=selisih;
                 target=o.badan.position;
             }
-            if(korban!=null || melihat)
+            bool tampak=korban!=null || melihat;
+            if(m.memburu) m.pengejaran+=detik;
+            else
             {
+                m.curiga=Mathf.Clamp01(m.curiga+(tampak?detik/2.6f:-detik*1.4f));
+                if(tampak && m.curiga<1)
+                {
+                    if(m.curiga>kecurigaan && (melihat || jarak<12))
+                    {
+                        kecurigaan=m.curiga;
+                        peringatan=korban!=null?korban.nama+" terlihat":m.nama+" mulai curiga. Putus pandangan.";
+                    }
+                    m.Aksi("diam");
+                    continue;
+                }
+                if(tampak) m.memburu=true;
+            }
+            if(tampak)
+            {
+                if(melihat) bahaya=Mathf.Max(bahaya,Mathf.Clamp01(1-jarak/9));
                 m.tujuan=Sel(target);
-                m.ingatan=3;
+                m.ingatan=1.8f;
                 if(!m.suara.isPlaying && dekat<7) m.suara.Play();
                 if(dekat<1.22f)
                 {
@@ -118,7 +158,7 @@ public partial class Permainan
     {
         if(!Siap || !putus || !kuningan || nomor==2 && !siaran) return;
         kendaraan=nomor;
-        penumpang=Mathf.Min(Selamat,nomor==0?1:nomor==1?3:4);
+        penumpang=Mathf.Min(Selamat,nomor==0?1:nomor==1?3:orang.Count);
         panel=0;
         if(nomor==1) Bicara(5);
         Ubah(Tahap.Tamat);

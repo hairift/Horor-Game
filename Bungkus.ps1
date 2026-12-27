@@ -11,9 +11,9 @@ foreach ($nama in 'TheLastKnock.exe','TheLastKnock_Data','MonoBleedingEdge','Uni
 Copy-Item "$asal/*.dll" -Destination $tujuan
 Copy-Item KREDIT.md,Efek.txt,Judul.txt,Teks.txt,Logo.png -Destination $tujuan
 Copy-Item Dokumentasi/TheLastKnock.ico,Dokumentasi/LogoGelap.png -Destination $tujuan
-$petunjuk = Get-Content README.md | Where-Object { $_ -notmatch '^!|^\*\*\[|^\[Logo' }
+$panduan = (Get-Content README.md -Raw) -split '## Galeri lengkap'
+$petunjuk = ($panduan[0] -split "\r?\n") | Where-Object { $_ -notmatch '^!|^\*\*\[|^\[Logo' }
 $petunjuk | Set-Content (Join-Path $tujuan 'Mulai di sini.txt') -Encoding utf8
 $arsip = Join-Path $PSScriptRoot 'Hasil/The-Last-Knock-Windows-x64.zip'
 Compress-Archive -Path "$tujuan/*" -DestinationPath $arsip -Force
 Get-FileHash -Algorithm SHA256 -Path $arsip | Format-List
-

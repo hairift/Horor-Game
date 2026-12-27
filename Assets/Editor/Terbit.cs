@@ -16,10 +16,11 @@ public static class Terbit
         EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(lokasi,true) };
         PlayerSettings.productName = "The Last Knock";
         PlayerSettings.companyName = "Hairift";
-        PlayerSettings.bundleVersion = "0.4.0";
-        PlayerSettings.fullScreenMode = FullScreenMode.Windowed;
+        PlayerSettings.bundleVersion = "0.5.0";
+        PlayerSettings.fullScreenMode = FullScreenMode.FullScreenWindow;
         PlayerSettings.defaultScreenWidth = 1280;
         PlayerSettings.defaultScreenHeight = 720;
+        PlayerSettings.defaultIsNativeResolution = true;
         PlayerSettings.resizableWindow = true;
         var ikon = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/Ikon.png");
         if (!ikon) throw new BuildFailedException("Ikon hilang");

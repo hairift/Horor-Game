@@ -12,7 +12,17 @@ public sealed class Arwah
     public readonly Animation gerak;
     public int nyawa=100;
     public bool ikut, aman;
-    public float lumpuh, jeda, ingatan;
+    public float lumpuh, jeda, ingatan, curiga, tenang, pengejaran, salam;
+    public bool memburu;
+    public void Reda(float detik)
+    {
+        memburu=false;
+        tenang=detik;
+        curiga=pengejaran=ingatan=0;
+        langkah=badan.position;
+        tujuan=asal;
+        suara.Stop();
+    }
     public Vector2Int tujuan;
     Vector3 langkah;
     string sekarang;
@@ -28,6 +38,23 @@ public sealed class Arwah
         badan=new GameObject(nama).transform;
         badan.SetParent(rumah.akar.transform);
         var sosok=Object.Instantiate(Resources.Load<GameObject>(jenis),badan);
+        gerak=sosok.GetComponent<Animation>()??sosok.AddComponent<Animation>();
+        gerak.cullingType=AnimationCullingType.AlwaysAnimate;
+        foreach(var klip in Resources.LoadAll<AnimationClip>(jenis))
+        {
+            if(klip.name.StartsWith("__")) continue;
+            string k=klip.name.ToLowerInvariant();
+            string aksi=k.Contains("attack")?"serang":k.Contains("walk")?"jalan":k.Contains("wave")?"sapa":k.Contains("run")?"lari":k.Contains("point")?"tunjuk":k.Contains("crawl")?"merangkak":"diam";
+            gerak.AddClip(klip,aksi);
+            gerak[aksi].wrapMode=WrapMode.Loop;
+        }
+        // Ambil ukuran setelah rangka masuk ke pose animasi, termasuk faktor skala FBX.
+        if(gerak["diam"]!=null)
+        {
+            sekarang="diam";
+            gerak.Play(sekarang);
+            gerak.Sample();
+        }
         var bagian=sosok.GetComponentsInChildren<Renderer>();
         var batas=bagian[0].bounds;
         foreach(var kulit in bagian)
@@ -44,21 +71,11 @@ public sealed class Arwah
                 foreach(var titik in jala.vertices) batas.Encapsulate(jaring.transform.TransformPoint(titik));
                 Object.Destroy(jala);
             }
-            batas.Encapsulate(kulit.bounds);
+            else batas.Encapsulate(kulit.bounds);
         }
         sosok.transform.position-=batas.center-Vector3.up*batas.extents.y;
+        Debug.Log("UKUR "+jenis+" "+batas.center.ToString("F4")+" "+batas.size.ToString("F4"));
         badan.localScale=Vector3.one*(tinggi/batas.size.y);
-        gerak=sosok.GetComponent<Animation>()??sosok.AddComponent<Animation>();
-        gerak.cullingType=AnimationCullingType.AlwaysAnimate;
-        foreach(var klip in Resources.LoadAll<AnimationClip>(jenis))
-        {
-            if(klip.name.StartsWith("__")) continue;
-            string k=klip.name.ToLowerInvariant();
-            string aksi=k.Contains("attack")?"serang":k.Contains("walk")?"jalan":"diam";
-            gerak.AddClip(klip,aksi);
-            gerak[aksi].wrapMode=WrapMode.Loop;
-            Debug.Log(jenis+" "+klip.name+" "+batas.size);
-        }
         suara=badan.gameObject.AddComponent<AudioSource>();
         suara.spatialBlend=1;
         suara.minDistance=2;
@@ -72,6 +89,7 @@ public sealed class Arwah
     public void Tempat(Vector3 posisi) { badan.position=langkah=posisi; }
     public void Aksi(string nama,float laju=1)
     {
+        if(!gerak[nama]) { Debug.LogError("Klip hilang "+jenis+" "+nama);return; }
         gerak[nama].speed=laju;
         if(sekarang==nama) return;
         sekarang=nama;
@@ -82,6 +100,7 @@ public sealed class Arwah
     {
         if(lumpuh>0) return;
         putaran=badan.eulerAngles.y;
+        Reda(6);
         pulih=lumpuh=lama;
         jeda=0;
         suara.Stop();
@@ -110,6 +129,8 @@ public sealed class Arwah
         if(arah.sqrMagnitude<.001f){Aksi("diam");return;}
         badan.rotation=Quaternion.LookRotation(arah);
         badan.position=Vector3.MoveTowards(posisi,langkah,jarak);
-        Aksi("jalan",jenis=="dog"?2:1.45f);
+        if(ikut && gerak["lari"]) Aksi("lari",.84f);
+        else if(jenis=="Pasien" && memburu && nama=="Perayap") Aksi("merangkak");
+        else Aksi("jalan",jenis=="dog"?1.6f:memburu?1.46f:1);
     }
 }

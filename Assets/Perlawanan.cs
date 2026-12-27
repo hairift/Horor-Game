@@ -40,17 +40,23 @@ public partial class Permainan
         kawanan.Add(rumah.penjaga);
         void Tambah(string jenis,string nama,int x,int z,float tinggi,float laju)
             =>kawanan.Add(new Arwah(rumah,jenis,nama,x,z,tinggi,laju));
-        Tambah("zombie","Pasien 17",0,13,1.96f,2.42f);
+        Tambah("Pasien","Pasien 17",0,13,1.96f,2.42f);
         Tambah("dog","Pelacak",16,5,.94f,3.81f);
         Tambah("doll","Boneka jaga",9,12,1.25f,3.32f);
-        Tambah("zombie","Pasien 31",11,9,2.07f,2.65f);
+        Tambah("Pasien","Perayap",11,9,2.07f,2.65f);
         Tambah("dog","Pelacak",5,14,.91f,3.74f);
         Tambah("hooded_figure","Penyahut",16,13,2.2f,2.85f);
         Tambah("doll","Boneka jaga",7,7,1.16f,3.12f);
-        orang.Add(new Arwah(rumah,"nurse","Mira",15,15,1.69f,2.45f));
-        orang.Add(new Arwah(rumah,"cop","Hasan",0,11,1.82f,2.33f));
-        orang.Add(new Arwah(rumah,"nurse","Sari",14,7,1.58f,2.64f));
-        orang.Add(new Arwah(rumah,"cop","Dimas",12,13,1.76f,2.51f));
+        orang.Add(new Arwah(rumah,"Mira","Mira",15,15,1.69f,2.45f));
+        orang.Add(new Arwah(rumah,"Hasan","Hasan",0,11,1.82f,2.33f));
+        orang.Add(new Arwah(rumah,"Sari","Sari",14,7,1.58f,2.64f));
+        orang.Add(new Arwah(rumah,"Dimas","Dimas",12,13,1.76f,2.51f));
+        Tambah("Pasien","Pasien 46",22,6,1.87f,2.65f);
+        Tambah("hooded_figure","Penjaga arsip",27,12,2,2.45f);
+        Tambah("dog","Pelacak",32,4,1.06f,3.45f);
+        Tambah("Pasien","Perayap",31,15,1.82f,2.88f);
+        orang.Add(new Arwah(rumah,"Nala","Nala",34,0,1.65f,2.52f));
+        orang.Add(new Arwah(rumah,"Bayu","Bayu",34,15,1.79f,2.46f));
         foreach(var o in orang)
         {
             o.badan.rotation=Quaternion.Euler(0,o.nama=="Sari"?0:180,0);
@@ -89,11 +95,14 @@ public partial class Permainan
     {
         var o=orang[indeks];
         o.ikut=aktif=true;
-        Bicara(indeks);
+        Bicara(indeks<4?indeks:indeks+2);
+        o.salam=1.35f;
         Pesan(o.nama+"   "+(indeks switch {
-            0=>"“Mas, ini Mira. Aku di bangsal utara. Jangan percaya suara di telepon.”",
-            1=>"“Ayahmu menyimpan kunci di peti. Tolong, bawa aku ke garasi.”",
-            2=>"“Aku takut. Dia masih di balik pintu. Jangan tinggalin aku.”",
+            0=>"“Mas, ini aku. Mira.”",
+            1=>"“Kunci itu ada di peti. Tolong, bawa aku ke garasi.”",
+            2=>"“Aku takut. Dia masih di balik pintu.”",
+            4=>"“Kita ke garasi, ya? Tolong jagain aku.”",
+            5=>"“Lewat sini, Rif. Aku tahu jalan ke garasi.”",
             _=>"“Kau dengar itu? Cepat, kita harus pergi.”"}));
     }
 
@@ -169,7 +178,7 @@ public partial class Permainan
             }
             if(sasaran==null) continue;
             tandaKena=.21f;
-            sasaran.Jatuh(tusuk?2.4f:pilihan==2?12:7);
+            sasaran.Jatuh(tusuk?14:pilihan==2?35:24);
         }
     }
 

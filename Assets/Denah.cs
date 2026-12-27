@@ -5,23 +5,25 @@ public sealed class Denah
 {
     // Baris pertama berada di selatan. Huruf menandai isi ruangan.
     readonly string[] baris = {
-        "###P#########....",
-        "L..F..a.A.###..X.",
-        "b#k#k#s##k####.##",
-        "K..t..B##V##H#.##",
-        ".#.#.#.##........",
-        "M..G..r..D##.###.",
-        "###k########.###.",
-        "##T.C##.H....#J#.",
-        "##.R.#######.#.#.",
-        "##.#.####........",
-        "...#...S#.#.##.#.",
-        "N#.###.##.#.##.#H",
-        ".#..H..##.#.##.#.",
-        "...##.###...I..#.",
-        "##....#####.####.",
-        "###########....U."
+        "###P#########....#.....#.....#...#Y",
+        "L..F..a.A.###..X.#.###.#.###.#.###.",
+        "b#k#k#s##k####.###...#...#...#...#.",
+        "K..t..B##V##H#.#####.#####.#####.#.",
+        ".#.#.#.##............#...H.....#...",
+        "M..G..r..D##.###.#.#.#.###.###.###.",
+        "###k########.E##.#.#...#...#...#...",
+        "##T.C##.H....#J#.#.#####.#.#.###.##",
+        "##.R.#######.#.#.#...#...#.#.Z.#..H",
+        "##.#.####........###.#.###.###.###.",
+        "...#...S#.#.##.#.#...#...#.....#...",
+        "N#.###.##.#.##.#H#.#####.#####.#.#.",
+        ".#..H..##.#.##.#.#...H...#...#...#.",
+        "...##.###...I..#.#.#####.#.#.#####.",
+        "##....#####.####.#.#...#...#...#...",
+        "###########....U.....#.....#.W...#Q"
     };
+    public int Lebar=>baris[0].Length;
+    public int Tinggi=>baris.Length;
     public const float Ukuran = 3.8f;
     public static readonly Vector2Int[] Arah = {Vector2Int.up,Vector2Int.right,Vector2Int.down,Vector2Int.left};
 
@@ -37,7 +39,7 @@ public sealed class Denah
             Ruang.Add(titik);
             if(Isi(titik)=='P') Pintu=titik;
         }
-        foreach(var titik in Ruang) Berikut(titik,Pintu);
+
     }
     public char Isi(Vector2Int titik) => baris[titik.y][titik.x];
     public bool Terbuka(Vector2Int titik) => titik.y>=0 && titik.y<baris.Length &&
@@ -45,10 +47,14 @@ public sealed class Denah
     public static Vector3 Pusat(Vector2Int titik) => new Vector3(titik.x,0,titik.y)*Ukuran;
     public static Vector2Int Sel(Vector3 posisi) => new(Mathf.RoundToInt(posisi.x/Ukuran),Mathf.RoundToInt(posisi.z/Ukuran));
 
+    // Denah tetap selama satu permainan. Simpan arah tiap persimpangan yang sudah diperiksa.
+    readonly Dictionary<(Vector2Int,Vector2Int),Vector2Int> arahJalan=new();
+
     // Pencarian melebar dari tujuan supaya langkah pertama langsung diketahui.
     public Vector2Int Berikut(Vector2Int asal,Vector2Int tujuan)
     {
         if(asal==tujuan) return tujuan;
+        if(arahJalan.TryGetValue((asal,tujuan),out var langkah)) return langkah;
         Queue<Vector2Int> antrean = new();
         HashSet<Vector2Int> lewat = new(){tujuan};
         antrean.Enqueue(tujuan);
@@ -59,6 +65,7 @@ public sealed class Denah
             {
                 var tetangga=kini+arah;
                 if(!Terbuka(tetangga) || !lewat.Add(tetangga)) continue;
+                arahJalan[(tetangga,tujuan)]=kini;
                 if(tetangga==asal) return kini;
                 antrean.Enqueue(tetangga);
             }

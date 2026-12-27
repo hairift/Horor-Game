@@ -1,6 +1,6 @@
-# Galeri versi 0.4.0
+# Galeri The Last Knock versi 0.5.0
 
-Tangkapan dari aplikasi Windows pada 1280 × 720. Uji otomatis memosisikan beberapa musuh di lorong yang sama agar wujud masing-masing terlihat. Bagian terakhir memuat bocoran.
+Aplikasi Windows, resolusi 1280 × 720. Pemeriksaan otomatis mengatur posisi beberapa musuh di tempat yang sama untuk membandingkan modelnya. Bagian akhir berisi bocoran.
 
 ## Menu
 
@@ -26,10 +26,6 @@ Tangkapan dari aplikasi Windows pada 1280 × 720. Uji otomatis memosisikan beber
 
 ![Penyahut](Penyahut.png)
 
-## Tembakan
-
-![Tembakan](Tembakan.png)
-
 ## Pasien
 
 ![Pasien](Pasien.png)
@@ -42,6 +38,18 @@ Tangkapan dari aplikasi Windows pada 1280 × 720. Uji otomatis memosisikan beber
 
 ![Boneka](Boneka.png)
 
+## Tembakan
+
+![Tembakan](Tembakan.png)
+
+## Serangan
+
+![Serangan](Serangan.png)
+
+## Kalah
+
+![Kalah](Kalah.png)
+
 ## Catatan
 
 ![Catatan](Catatan.png)
@@ -50,21 +58,13 @@ Tangkapan dari aplikasi Windows pada 1280 × 720. Uji otomatis memosisikan beber
 
 ![Peti](Peti.png)
 
-## Gudang
-
-![Gudang](Gudang.png)
-
 ## Radio
 
 ![Radio](Radio.png)
 
-## Klinik
+## Petunjuk
 
-![Klinik](Klinik.png)
-
-## Sari
-
-![Sari](Sari.png)
+![Petunjuk](Petunjuk.png)
 
 ## Peta
 
@@ -73,6 +73,34 @@ Tangkapan dari aplikasi Windows pada 1280 × 720. Uji otomatis memosisikan beber
 ## Tas
 
 ![Tas](Tas.png)
+
+## Gudang
+
+![Gudang](Gudang.png)
+
+## Klinik
+
+![Klinik](Klinik.png)
+
+## Bangsal
+
+![Bangsal](Bangsal.png)
+
+## Sayap
+
+![Sayap](Sayap.png)
+
+## Sari
+
+![Sari](Sari.png)
+
+## Mira
+
+![Mira](Mira.png)
+
+## Bayu
+
+![Bayu](Bayu.png)
 
 ## Garasi
 
@@ -85,11 +113,3 @@ Tangkapan dari aplikasi Windows pada 1280 × 720. Uji otomatis memosisikan beber
 ## Akhir
 
 ![Akhir](Akhir.png)
-
-## Serangan
-
-![Serangan](Serangan.png)
-
-## Kalah
-
-![Kalah](Kalah.png)

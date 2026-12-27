@@ -1,16 +1,21 @@
-# Rancangan penyelamatan
+# Rancangan versi 0.5.0
 
-Arif harus memutuskan kapan akan membuka rute keluar, kapan mengawal penyintas dan kapan mengambil risiko mencari bantuan udara. Tiga jalur itu bertemu di garasi.
+## Ritme pengejaran
 
-| Wilayah | Fungsi | Risiko |
+Arif mendapat 22 detik di awal. Setelah itu, ancaman mulai aktif saat Arif menjawab telepon, mengambil kunci, menolong seseorang, menyerang atau masuk ke sisi timur. Bunyi lari mengundang penyelidikan dalam radius lima meter, sedangkan suara keras hingga dua belas meter. Suara memberi musuh lokasi terakhir, tanpa pelacakan terus-menerus.
+
+Musuh yang melihat target menaikkan kecurigaan selama 2,6 detik. Saat pandangan terputus sebelum terdeteksi, kecurigaan turun. Setelah pengejaran dimulai, musuh kehilangan jejak dalam 1,8 detik di balik penghalang. Batas pengejaran delapan detik, dilanjutkan jeda sembilan detik. Seusai pingsan ada tambahan enam detik untuk menjauh. Setiap musuh punya waktu reaksi sendiri.
+
+| Peralatan | Pingsan | Penggunaan |
 | --- | --- | --- |
-| Rumah | Memperoleh pistol, kunci, sandi dan sekring | Penyahut berpatroli di jalur yang sering dilalui |
-| Gudang | Menemukan tang, peti, kaset, senapan dan Hasan | Pelacak berlari lebih cepat daripada langkah biasa Arif |
-| Klinik | Menemukan Sari, Dimas, Mira dan obat | Pertemuan beberapa musuh saat mengawal |
-| Garasi | Memilih kendaraan dan melihat jumlah yang siap | Berangkat terlalu cepat meninggalkan orang |
+| Pisau | 14 detik | Bertahan dari jarak dekat |
+| Pistol | 24 detik | Membuka jalan dan menjaga penyintas |
+| Senapan | 35 detik | Melumpuhkan beberapa musuh di depan |
 
-Peta memakai 140 petak terbuka berukuran 3,8 meter. Satu ruangan bisa menempati beberapa petak. Posisi orang ditunjukkan selama evakuasi, sedangkan posisi musuh tetap tersembunyi.
+## Navigasi
 
-Pisau memberi jeda 2,4 detik, pistol 7 detik, senapan 12 detik. Sebelas sinar senapan tersebar ke depan dan masing-masing dibatasi benda padat. Senter memperpanjang jarak penglihatan sebagian besar musuh. Pelacak masih bisa menemukan Arif dalam gelap.
+Denah 35 kali 16 memuat 302 petak terbuka berukuran 3,8 meter. Ada dua jalur masuk ke sayap timur. Gerbang gudang memerlukan kunci. Pintu kamar isolasi dikendalikan oleh satu panel berkartu. Peta menampilkan jalur terpendek, berhenti di pintu terkunci dan memberi peringatan jika pemain memilih tujuan yang belum bisa dicapai.
 
-Sasaran pengujian berikutnya adalah meminta pemain yang belum mengetahui sandi menemukan petunjuk dari buku dan menyelesaikan evakuasi. Catat tempat mereka tersesat, jumlah peluru saat mencapai klinik dan penyebab gugurnya setiap penyintas.
+## Evakuasi
+
+Empat orang di area awal dan dua di kamar isolasi berjalan ke garasi setelah ditolong. Kapasitas kendaraan di luar Arif adalah satu, tiga dan enam orang. Kaset Mira diperlukan untuk meminta bantuan udara. Panel hasil menampilkan jumlah orang selamat, gugur dan tertinggal.
